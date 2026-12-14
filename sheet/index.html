@@ -1,0 +1,122 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brand sheet</title>
+<meta name="description" content="Fill in your name, line, colours, fonts and voice. Get one page to hand to anyone who makes anything for your brand. Free, from Basata Studio.">
+<meta property="og:title" content="Brand sheet"><meta property="og:description" content="Your whole brand on one page, to print or save as PDF. Free, from Basata Studio.">
+<link rel="canonical" href="https://kit.basata.studio/sheet/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/kit.css">
+<link rel="stylesheet" id="userfonts">
+<style>
+.two{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+input[type=file]{font:inherit;max-width:100%}
+.wrap{container-type:inline-size;margin-top:20px}
+.sheet{--hf:"Archivo",sans-serif;--bf:"Instrument Sans",sans-serif;--sb:#fff;--st:#121211;--sm:#6b665f;--sl:#e6e2da;
+  aspect-ratio:210/297;width:100%;background:var(--sb);color:var(--st);border-radius:6px;box-shadow:0 1px 0 var(--line),0 20px 50px -30px rgba(0,0,0,.35);
+  padding:7cqw;display:grid;grid-template-rows:auto auto 1fr auto;gap:4.5cqw;font:400 2.1cqw/1.5 var(--bf);overflow:hidden}
+.sheet .top{display:flex;justify-content:space-between;align-items:flex-start;gap:4cqw}
+.sheet .nm{font:700 6.4cqw/1 var(--hf);letter-spacing:-.02em;overflow-wrap:break-word;min-width:0}
+.sheet img{max-height:11cqw;max-width:26cqw;object-fit:contain}
+.sheet .ln{font:500 4.2cqw/1.2 var(--hf);text-wrap:balance;border-top:.3cqw solid var(--st);padding-top:3cqw}
+.sheet .grid{display:grid;grid-template-columns:1fr 1fr;gap:4cqw 5cqw;align-content:start}
+.sheet h4{font:500 1.9cqw/1.2 var(--bf);color:var(--sm);margin:0 0 1.6cqw}
+.sheet .full{grid-column:1/-1}
+.sheet .cols{display:grid;grid-template-columns:repeat(5,1fr);gap:1.6cqw}
+.sheet .sw{aspect-ratio:1;border-radius:1.2cqw;border:.15cqw solid var(--sl)}
+.sheet .cols small{display:block;font-size:1.7cqw;line-height:1.3;margin-top:.8cqw;color:var(--sm)}
+.sheet .cols b{display:block;font-weight:500;color:var(--st);font-size:1.8cqw;margin-top:.8cqw}
+.sheet .ty{font:700 5.5cqw/1 var(--hf)}.sheet .tb{font:400 3.4cqw/1.1 var(--bf)}
+.sheet ul{margin:0;padding-left:2.6cqw}.sheet li{margin:.4cqw 0}
+.sheet .ft{display:flex;justify-content:space-between;gap:4cqw;border-top:.15cqw solid var(--sl);padding-top:2.4cqw;font-size:1.7cqw;color:var(--sm)}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff;padding:0}
+  main>*:not(.wrap){display:none!important}
+  main{padding:0;max-width:none}
+  .wrap{margin:0;width:210mm}
+  .sheet{border-radius:0;box-shadow:none;width:210mm;height:297mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head><body><main>
+<h1>Brand sheet</h1>
+<p class="dek">Your whole brand on one page. Fill it in, then print it or save it as a PDF and hand it to anyone who makes anything for you.</p>
+
+<div class="stack">
+<div class="c two">
+<label>Business name<input type="text" id="nm" placeholder="Nuura Homes" autocomplete="off"></label>
+<label>Logo<small>Optional. It stays on this device</small><input type="file" id="logo" accept="image/*"></label>
+</div>
+<label class="c">Your one line<small>No line yet? <a href="/line/">Find it in three questions</a></small><input type="text" id="ln" placeholder="We build homes for young families in Hargeisa, so they own before they turn thirty." autocomplete="off"></label>
+<label class="c">Your colours<small>Paste hex codes in order: background, text, brand, accent. <a href="/colours/">Colour check</a> fills this in for you</small><input type="text" id="cl" placeholder="#f6f5f1 #121211 #1e4d3a #ff7200" autocomplete="off"></label>
+<div class="c two">
+<label>Headline font<small>Any Google font name</small><input type="text" id="hf" list="fonts" placeholder="Archivo" autocomplete="off"></label>
+<label>Body font<input type="text" id="bf" list="fonts" placeholder="Instrument Sans" autocomplete="off"></label>
+<datalist id="fonts"><option>Archivo</option><option>Instrument Sans</option><option>Inter</option><option>DM Sans</option><option>Manrope</option><option>Work Sans</option><option>IBM Plex Sans</option><option>Fraunces</option><option>Playfair Display</option><option>Lora</option><option>Source Serif 4</option><option>Space Grotesk</option><option>Almarai</option><option>Cairo</option><option>Tajawal</option><option>Noto Kufi Arabic</option></datalist>
+</div>
+<label class="c">We sound<small>Three words for how you speak</small><input type="text" id="vo" placeholder="plain, warm, sure" autocomplete="off"></label>
+<div class="c two">
+<label>We say<small>One per line, up to three</small><textarea id="sy" style="min-height:96px" placeholder="Your home, your name on it"></textarea></label>
+<label>We never say<small>One per line, up to three</small><textarea id="ns" style="min-height:96px" placeholder="Luxury living solutions"></textarea></label>
+</div>
+<label class="c">We will not<small>Three things you will never do. This is where a brand gets decided</small><textarea id="wn" style="min-height:96px" placeholder="Sell to investors before families&#10;Show a home we have not built&#10;Use more than two fonts"></textarea></label>
+</div>
+
+<div class="row" style="margin-top:20px"><button type="button" id="pr">Print or save as PDF</button><button type="button" class="ghost" id="ex">Try an example</button></div>
+
+<div class="wrap"><article class="sheet" id="sheet" aria-label="Your brand sheet"></article></div>
+
+<footer><span>Next: <a href="/score/">score your brand again</a> once everyone uses this page</span><span>Part of <a href="/">the Basata toolkit</a>, free from <a href="https://basata.studio">Basata Studio</a>. Everything you type stays on this device</span></footer>
+</main>
+<script src="/assets/kit.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const F = ['nm', 'ln', 'cl', 'hf', 'bf', 'vo', 'sy', 'ns', 'wn'];
+const JOB = { Background: 'Pages, posts, slides', Text: 'Every word', Brand: 'The main look', Accent: 'Once per page, for action', Neutral: 'Lines and quiet areas', 'No job yet': 'Give it a job or drop it' };
+const ORDER = ['Background', 'Text', 'Brand', 'Accent', 'Neutral'];
+let logo = '';
+const norm = h => { h = h.replace('#', '').toLowerCase(); if (h.length === 3) h = h.split('').map(x => x + x).join(''); return /^[0-9a-f]{6}$/.test(h) ? '#' + h : null; };
+const lines = id => $(id).value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 3);
+const fam = s => s.trim().replace(/[^\p{L}\p{N} ]/gu, '').slice(0, 40);
+function loadFonts() {
+  const fs = [fam($('hf').value), fam($('bf').value)].filter(f => f && !/^(archivo|instrument sans)$/i.test(f));
+  $('userfonts').href = fs.length ? 'https://fonts.googleapis.com/css2?' + fs.map(f => 'family=' + encodeURIComponent(f) + ':wght@400;500;700').join('&') + '&display=swap' : '';
+}
+function colours() {
+  const hex = ($('cl').value.match(/#?[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g) || []).map(norm).filter(Boolean).slice(0, 5);
+  const saved = (Kit.get().colours || []);
+  return hex.map((h, i) => { const s = saved.find(c => c.hex === h); return { hex: h, role: s ? s.role : (ORDER[i] || 'Brand') }; });
+}
+function draw() {
+  const v = {}; F.forEach(k => v[k] = $(k).value); Kit.set({ sheet: v });
+  const C = colours(), name = v.nm.trim() || 'Your business name';
+  const bgc = (C.find(c => c.role === 'Background') || {}).hex, txc = (C.find(c => c.role === 'Text') || {}).hex;
+  const s = $('sheet');
+  s.style.setProperty('--hf', '"' + (fam(v.hf) || 'Archivo') + '","Archivo",sans-serif');
+  s.style.setProperty('--bf', '"' + (fam(v.bf) || 'Instrument Sans') + '","Instrument Sans",sans-serif');
+  const e = Kit.esc, li = a => a.length ? '<ul>' + a.map(x => '<li>' + e(x) + '</li>').join('') + '</ul>' : '<p style="margin:0;color:var(--sm)">Not decided yet</p>';
+  s.innerHTML =
+    '<div class="top"><div class="nm">' + e(name) + '</div>' + (logo ? '<img src="' + logo + '" alt="' + e(name) + ' logo">' : '') + '</div>' +
+    '<div class="ln">' + (v.ln.trim() ? e(v.ln.trim()) : '<span style="color:var(--sm)">Your one line goes here</span>') + '</div>' +
+    '<div class="grid">' +
+      '<div class="full"><h4>Colours</h4><div class="cols">' + (C.length ? C.map(c => '<div><div class="sw" style="background:' + c.hex + '"></div><b>' + e(c.role) + '</b><small>' + c.hex + '<br>' + e(JOB[c.role] || '') + '</small></div>').join('') : '<small>Add your hex codes</small>') + '</div></div>' +
+      '<div><h4>Headline font</h4><div class="ty">' + e(fam(v.hf) || 'Archivo') + '</div></div>' +
+      '<div><h4>Body font</h4><div class="tb">' + e(fam(v.bf) || 'Instrument Sans') + '</div><p style="margin:1cqw 0 0">Two fonts. No others</p></div>' +
+      '<div><h4>We say</h4>' + li(lines('sy')) + '</div>' +
+      '<div><h4>We never say</h4>' + li(lines('ns')) + '</div>' +
+      '<div><h4>We sound</h4><p style="margin:0">' + (v.vo.trim() ? e(v.vo.trim()) : '<span style="color:var(--sm)">Three words</span>') + '</p></div>' +
+      '<div><h4>We will not</h4>' + li(lines('wn')) + '</div>' +
+    '</div>' +
+    '<div class="ft"><span>Hand this page to anyone who makes anything for ' + e(name) + '</span><span>Made with the Basata toolkit</span></div>';
+}
+F.forEach(k => $(k).addEventListener('input', () => { if (k === 'hf' || k === 'bf') loadFonts(); draw(); }));
+$('logo').onchange = () => { const f = $('logo').files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { logo = r.result; draw(); }; r.readAsDataURL(f); };
+$('pr').onclick = () => window.print();
+$('ex').onclick = () => {
+  const ex = { nm: 'Nuura Homes', ln: 'We build homes for young families in Hargeisa, so they own before they turn thirty.', cl: '#f4f1ea #1a1a1a #1e4d3a #e85d04 #9aa0a6', hf: 'Fraunces', bf: 'Inter', vo: 'plain, warm, sure', sy: 'Your home, your name on it\nBuilt for the family you are\nOwn it sooner', ns: 'Luxury living solutions\nWorld-class\nDream home', wn: 'Sell to investors before families\nShow a home we have not built\nUse more than two fonts' };
+  F.forEach(k => $(k).value = ex[k]); loadFonts(); draw();
+};
+const st = Kit.get();
+if (st.sheet) F.forEach(k => { if (st.sheet[k]) $(k).value = st.sheet[k]; });
+if (!$('ln').value && st.line) $('ln').value = st.line;
+if (!$('cl').value && Array.isArray(st.colours) && st.colours.length) $('cl').value = [...st.colours].sort((a, b) => { const r = x => { const i = ORDER.indexOf(x.role); return i < 0 ? 99 : i; }; return r(a) - r(b); }).slice(0, 5).map(c => c.hex).join(' ');
+loadFonts(); draw();
+</script></body></html>
