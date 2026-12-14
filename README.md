@@ -37,11 +37,16 @@ Pick what is wrong and open its kit. Each one scores the problem, gives the fix 
 
 ## Use it in two minutes
 
-**With an AI (Claude, ChatGPT, Gemini, Cursor)**
+**With an AI: install Basata it in one step**
 
-1. Open [`skill/basata-it/SKILL.md`](skill/basata-it/SKILL.md).
-2. Paste it into your assistant, or install it as a skill.
-3. Say: *Basata it.* Then give it your website, your brief or your design.
+| Where | One step |
+|---|---|
+| Claude app | Download [basata-it.skill](https://basata.studio/basata-it.skill), then add it in Settings, Capabilities, Skills |
+| Claude Code | `curl -fsSL https://raw.githubusercontent.com/basatastudio/basata/main/install.sh \| sh` |
+| Cursor | In your project: `curl -fsSL https://raw.githubusercontent.com/basatastudio/basata/main/install.sh \| sh -s cursor` |
+| ChatGPT, Gemini, any other | Paste [`skill/basata-it/SKILL.md`](skill/basata-it/SKILL.md) into the chat |
+
+Then say: *Basata it.* Give it your website, your brief or your design.
 
 **By hand**
 
@@ -59,6 +64,7 @@ skill/       Basata it: a drop-in AI skill for strategy, design and review
 prompts/     Copy-paste prompts: audit, naming, positioning, identity, review
 templates/   Brief, one-page strategy, identity checklist, guideline
 report/      How a Basata brand review is structured
+install.sh   One-step install of the skill
 ```
 
 ## The test
