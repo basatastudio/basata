@@ -12,7 +12,7 @@ Score your brand, find what is wrong, fix it. By hand, or with your AI.
 
 | | Tool | What you get |
 |---|---|---|
-| 1 | [The Basata score](https://basatastudio.github.io/basata/score/) | Your brand out of 100 in about 20 minutes, and what to fix first |
+| 1 | [The Basata score](https://kit.basata.studio/score/) | Your brand out of 100 in about 20 minutes, and what to fix first |
 | 2 | [Fix-it kits](kits/README.md) | The fix for each of the eight most common brand problems |
 | 3 | [Basata it](skill/basata-it/SKILL.md) | The whole toolkit inside your AI, in one step |
 
