@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One line</title>
+<meta name="description" content="Answer three questions and get the one sentence that says what your business does, checked for length and empty words. Free, from Basata Studio.">
+<meta property="og:title" content="One line"><meta property="og:description" content="The sentence that says what you do. Three questions, free, from Basata Studio.">
+<link rel="canonical" href="https://kit.basata.studio/line/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/kit.css">
+</head><body><main>
+<h1>One line</h1>
+<p class="dek">Three questions. Out comes the sentence that says what you do, the way a customer would repeat it.</p>
+
+<div class="stack">
+<label class="c">What do you do?<small>Say it the way you would to a neighbour. A verb and a thing</small><input type="text" id="do" placeholder="bring solar power" autocomplete="off"></label>
+<label class="c">Who is it for?<small>One kind of person you can picture. Not everyone</small><input type="text" id="who" placeholder="small shops that lose power every evening" autocomplete="off"></label>
+<label class="c">What changes for them?<small>What they can do after that they could not before</small><input type="text" id="res" placeholder="they stay open after dark" autocomplete="off"></label>
+</div>
+
+<section class="out" aria-live="polite" style="margin-top:20px">
+<div class="mute">Your line</div>
+<div class="big" id="line">Answer the three questions</div>
+<div class="mute" id="short"></div>
+<div class="row"><button type="button" id="cp">Copy the line</button></div>
+</section>
+
+<div class="c" style="margin-top:14px" aria-live="polite"><h3>Checks</h3><div id="flags" class="stack"></div></div>
+
+<h2>Test it on three people</h2>
+<p>Read the line once to three people outside the business. Ask each to tell you what you do. If all three say it back in the same words, keep it. If not, change the word they got wrong.</p>
+
+<h2>Or hand it to your AI</h2>
+<div class="prompt" id="ai"></div>
+<div class="row" style="margin-top:10px"><button type="button" class="ghost" id="cpai">Copy the prompt</button></div>
+
+<footer><span>Next: <a href="/words/">cut the words around it</a>, or <a href="/sheet/">put it on your brand sheet</a></span><span>Part of <a href="/">the Basata toolkit</a>, free from <a href="https://basata.studio">Basata Studio</a>. What you type stays on this device</span></footer>
+</main>
+<script src="/assets/kit.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const clean = s => s.trim().replace(/\s+/g, ' ').replace(/[.!]+$/, '');
+const lowerFirst = s => s ? s.charAt(0).toLowerCase() + s.slice(1) : s;
+const upperFirst = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+function build() {
+  const d = lowerFirst(clean($('do').value)).replace(/^(we|i)\s+/i, ''), w = lowerFirst(clean($('who').value)).replace(/^for\s+/i, ''), r = lowerFirst(clean($('res').value)).replace(/^so\s+/i, '');
+  let line = '', short = '';
+  if (d && w) { short = 'We ' + d + ' for ' + w + '.'; line = r ? 'We ' + d + ' for ' + w + ', so ' + r + '.' : short; }
+  else if (d) line = 'We ' + d + '.';
+  $('line').textContent = line || 'Answer the three questions';
+  $('short').textContent = r && short ? 'Shorter: ' + short : '';
+  const f = [];
+  const add = (cls, icon, txt) => f.push('<div class="flag"><span class="' + cls + '">' + icon + '</span><span>' + txt + '</span></div>');
+  if (line) {
+    const n = Kit.words(line).length;
+    if (n <= 20) add('ok', '✓', n + ' words. Short enough to repeat');
+    else if (n <= 30) add('warn', '!', n + ' words. Try to get under 20');
+    else add('bad', '✕', n + ' words. Nobody will repeat this. Cut to under 20');
+    const b = Object.keys(Kit.findBuzz(line));
+    if (b.length) add('bad', '✕', 'Empty words: <b>' + b.map(Kit.esc).join(', ') + '</b>. Every business says these. ' + Kit.esc(upperFirst(Kit.buzz[b[0]])));
+    else add('ok', '✓', 'No empty words');
+    if (/\b(everyone|everybody|anyone|anybody|all people|all businesses|all kinds|all types|any business|businesses of all)\b/i.test(w)) add('bad', '✕', 'Everyone is not a customer. Name the one kind of person who buys most');
+    else if (w && Kit.words(w).length < 2) add('warn', '!', 'Who is it for? Add one detail: where they are or what they need');
+    else if (w) add('ok', '✓', 'A customer you can picture');
+    if ((d.match(/\b(and|&)\b|,/g) || []).length >= 1) add('warn', '!', 'You named more than one thing you do. Keep the one people pay for most');
+    if (!r) add('warn', '!', 'Add what changes for them. People buy the change, not the service');
+    if (/\b(leading|best|top|number one|no\.? ?1)\b/i.test(line)) add('warn', '!', 'Claims of rank need proof. Cut them from the line');
+  }
+  $('flags').innerHTML = f.join('') || '<div class="hint">The checks appear as you type</div>';
+  $('ai').textContent = 'Here is the one line for my business: "' + (line || '[your line]') + '"\nMake it plainer and sharper, in under 15 words, without empty words like innovative or solutions. Keep it true. Give me three options, say which one you would pick and why in one sentence.';
+  Kit.set({ line: line, lineParts: { do: $('do').value, who: $('who').value, res: $('res').value } });
+}
+['do', 'who', 'res'].forEach(id => $(id).addEventListener('input', build));
+$('cp').onclick = () => Kit.copy($('line').textContent, $('cp'));
+$('cpai').onclick = () => Kit.copy($('ai').textContent, $('cpai'));
+const saved = (Kit.get().lineParts) || {};
+['do', 'who', 'res'].forEach(id => { if (saved[id]) $(id).value = saved[id]; });
+build();
+</script></body></html>
