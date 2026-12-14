@@ -1,15 +1,26 @@
 # Basata
 
-**Basata** is the Arabic word for simplicity, بساطة.
-It is also a way to build brands: decide one thing, design it in the fewest parts, remove what competes with it, refine what is left.
+**The tools Basata Studio uses to solve brand problems. Yours, free.**
 
-This repository is the Basata method, open. Use it with your own hands, or hand it to your AI.
+Score your brand, find what is wrong, fix it. By hand, or with your AI.
 
 > A brand is simple when a customer can say what you are in one sentence, and it is the same sentence every time.
 
+*Basata* is the Arabic word for simplicity, بساطة.
+
+## Start here
+
+| | Tool | What you get |
+|---|---|---|
+| 1 | [The Basata score](https://basatastudio.github.io/basata/score/) | Your brand out of 100 in about 20 minutes, and what to fix first |
+| 2 | [Fix-it kits](kits/README.md) | The fix for each of the eight most common brand problems |
+| 3 | [Basata it](skill/basata-it/SKILL.md) | The whole toolkit inside your AI, in one step |
+
 ---
 
-## The method
+## How the tools think
+
+Every tool here follows four steps.
 
 | | Step | In one line |
 |---|---|---|
@@ -18,7 +29,7 @@ This repository is the Basata method, open. Use it with your own hands, or hand 
 | 3 | [Remove](method/3-remove.md) | Take away everything that competes with it |
 | 4 | [Refine](method/4-refine.md) | Sharpen what is left until it reads the same everywhere |
 
-Then read [the principles](principles.md): ten rules that sit under every step.
+Ten [principles](principles.md) sit under every step.
 
 ## Fix a problem now
 
@@ -57,6 +68,7 @@ Then say: *Basata it.* Give it your website, your brief or your design.
 ## What is inside
 
 ```
+score/       The Basata score: ten checks, a score out of 100
 kits/        Fix-it kits for the eight most common brand problems
 method/      The four steps, with questions and tests
 principles   The ten rules
