@@ -2,6 +2,8 @@
 
 **You notice:** People ask "so what do you actually do?" after reading your site, bio or card.
 
+**Fastest:** answer three questions in the free [One line](https://kit.basata.studio/line/) tool. It builds the sentence and checks it for length and empty words.
+
 ## Check it (2 minutes)
 
 1. Ask 3 people outside the business to read your homepage for 10 seconds, then say what you do.

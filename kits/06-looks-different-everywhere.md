@@ -2,6 +2,8 @@
 
 **You notice:** Your sign, Instagram, invoice and website look like four different companies.
 
+**Fastest:** fill in the free [Brand sheet](https://kit.basata.studio/sheet/) and hand the page to everyone who makes anything for you.
+
 ## Check it (2 minutes)
 
 1. Put screenshots of 5 touchpoints side by side: sign, profile, post, invoice, website.

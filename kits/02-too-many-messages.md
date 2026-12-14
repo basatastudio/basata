@@ -2,6 +2,8 @@
 
 **You notice:** Your site, sign, profile and ads each say something different.
 
+**Fastest:** find the one line in [One line](https://kit.basata.studio/line/), then paste your site and profile text into the [Word cutter](https://kit.basata.studio/words/) to see what competes with it.
+
 ## Check it (2 minutes)
 
 1. List every slogan, tagline and claim you use, and where it appears.

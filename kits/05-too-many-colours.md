@@ -2,6 +2,8 @@
 
 **You notice:** Every flyer, post and slide uses different colours.
 
+**Fastest:** paste your hex codes into the free [Colour check](https://kit.basata.studio/colours/). It counts them, finds near copies, checks every pair for reading and shows what colour-blind customers see.
+
 ## Check it (2 minutes)
 
 1. Collect 10 recent pieces (posts, signs, invoices, slides).
