@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Word cutter</title>
+<meta name="description" content="Paste your bio, homepage or post. See the empty words, the long sentences and how many words to cut. Free, from Basata Studio.">
+<meta property="og:title" content="Word cutter"><meta property="og:description" content="Paste your words. See what to cut. Free, from Basata Studio.">
+<link rel="canonical" href="https://kit.basata.studio/words/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/kit.css">
+<style>
+.kinds{display:flex;gap:8px;flex-wrap:wrap}
+.kinds button{background:transparent;color:var(--ink);border-color:var(--line)}
+.kinds button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.meter{height:10px;border-radius:5px;background:color-mix(in srgb,var(--bg) 25%,transparent);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--sig);border-radius:5px;transition:transform .2s;transform-origin:left}
+.marked{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+mark.f{background:transparent;text-decoration:underline wavy var(--warn);text-underline-offset:4px;padding:0}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--mute);margin-bottom:8px}
+.cut{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:6px 14px;font-size:15px}
+.cut b{font-weight:500}
+</style>
+</head><body><main>
+<h1>Word cutter</h1>
+<p class="dek">Paste your bio, homepage or post. See the empty words, the long sentences and how much to cut.</p>
+
+<div class="c">
+<span style="font-weight:500">What is it?</span>
+<div class="kinds" role="group" aria-label="What is it" id="kinds">
+<button type="button" data-t="30">Bio</button><button type="button" data-t="40">Top of homepage</button><button type="button" data-t="60">Post</button><button type="button" data-t="150">About page</button><button type="button" data-t="0">Something else</button>
+</div>
+<label for="txt">Your words</label>
+<textarea id="txt" placeholder="Paste the words exactly as they are now"></textarea>
+<div class="row"><button type="button" class="ghost" id="ex">Try an example</button></div>
+</div>
+
+<section class="out" aria-live="polite" style="margin-top:20px">
+<div class="big" id="verdict">Paste your words</div>
+<div class="meter" aria-hidden="true"><i id="bar" style="transform:scaleX(0)"></i></div>
+<div class="mute" id="vsub"></div>
+</section>
+
+<div class="c" style="margin-top:14px" aria-live="polite"><h3>Checks</h3><div id="flags" class="stack"><div class="hint">The checks appear as you paste</div></div></div>
+
+<h2>Your words, marked</h2>
+<div class="legend"><span><mark>marked</mark> empty word</span><span><mark class="f">underlined</mark> filler</span></div>
+<div class="marked" id="marked"><span class="hint">Your words appear here</span></div>
+
+<div id="cutwrap" hidden><h2>What to say instead</h2><div class="c"><div class="cut" id="cut"></div></div></div>
+
+<h2>Or hand it to your AI</h2>
+<div class="prompt" id="ai"></div>
+<div class="row" style="margin-top:10px"><button type="button" class="ghost" id="cpai">Copy the prompt</button></div>
+
+<footer><span>Next: <a href="/line/">find your one line</a>, or read the <a href="https://github.com/basatastudio/basata/blob/main/kits/02-too-many-messages.md">too many messages kit</a></span><span>Part of <a href="/">the Basata toolkit</a>, free from <a href="https://basata.studio">Basata Studio</a>. Your words stay on this device</span></footer>
+</main>
+<script src="/assets/kit.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+let target = 30;
+const syl = w => { w = w.toLowerCase().replace(/[^a-z]/g, ''); if (!w) return 0; if (w.length <= 3) return 1; w = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, ''); const m = w.match(/[aeiouy]{1,2}/g); return m ? m.length : 1; };
+const KINDS = { 30: 'bio', 40: 'homepage top', 60: 'post', 150: 'about page', 0: 'text' }, FOR = { 30: 'a bio', 40: 'the top of a homepage', 60: 'a post', 150: 'an about page', 0: 'this' };
+function run() {
+  const t = $('txt').value, W = Kit.words(t), n = W.length, f = [];
+  const add = (cls, icon, txt) => f.push('<div class="flag"><span class="' + cls + '">' + icon + '</span><span>' + txt + '</span></div>');
+  Kit.set({ words: t, wordsTarget: target });
+  if (!n) { $('verdict').textContent = 'Paste your words'; $('vsub').textContent = ''; $('bar').style.transform = 'scaleX(0)'; $('flags').innerHTML = '<div class="hint">The checks appear as you paste</div>'; $('marked').innerHTML = '<span class="hint">Your words appear here</span>'; $('cutwrap').hidden = true; prompt(t); return; }
+  if (target) {
+    const over = n - target;
+    $('verdict').textContent = over > 0 ? n + ' words. Cut about ' + over : n + ' words. Short enough';
+    $('vsub').textContent = 'Aim for ' + target + ' words or fewer for ' + FOR[target];
+    $('bar').style.transform = 'scaleX(' + Math.min(1, target / n) + ')';
+  } else { $('verdict').textContent = n + ' words'; $('vsub').textContent = 'Cut every word that does not change the meaning'; $('bar').style.transform = 'scaleX(1)'; }
+  const S = (t.match(/[^.!?\n]+[.!?]*/g) || []).map(s => s.trim()).filter(s => Kit.words(s).length);
+  const lens = S.map(s => Kit.words(s).length), avg = n / Math.max(1, S.length), long = lens.filter(l => l > 20).length;
+  const sy = W.reduce((a, w) => a + syl(w), 0), ease = 206.835 - 1.015 * avg - 84.6 * (sy / n);
+  if (ease >= 65) add('ok', '✓', 'Easy to read, even in a second language');
+  else if (ease >= 50) add('warn', '!', 'Fairly hard to read. Use shorter words and shorter sentences');
+  else add('bad', '✕', 'Hard to read. Many of your customers read in their second language. Use short, common words');
+  if (long) { const i = lens.indexOf(Math.max(...lens)); add('warn', '!', long + ' sentence' + (long > 1 ? 's are' : ' is') + ' over 20 words. The longest has ' + lens[i] + ': “' + Kit.esc(S[i].slice(0, 90)) + (S[i].length > 90 ? '…' : '') + '”. Split it'); }
+  else add('ok', '✓', 'Every sentence is 20 words or fewer');
+  const B = Kit.findBuzz(t), bk = Object.keys(B), bn = bk.reduce((a, k) => a + B[k], 0);
+  if (bn) add('bad', '✕', bn + ' empty word' + (bn > 1 ? 's' : '') + ': ' + bk.map(Kit.esc).join(', ') + '. Every business says these, so nobody hears them');
+  else add('ok', '✓', 'No empty words');
+  const fl = W.filter(w => Kit.filler.includes(w.toLowerCase())).length;
+  if (fl) add('warn', '!', fl + ' filler word' + (fl > 1 ? 's' : '') + ' like very or really. Cut them and nothing is lost');
+  Kit.phrases.forEach(([re, tip]) => { const m = t.match(re); if (m) add('warn', '!', '“' + Kit.esc(m[0]) + '”. ' + tip); });
+  const we = W.filter(w => /^(we|our|us|ours|i|my|me)$/i.test(w)).length, you = W.filter(w => /^(you|your|yours)$/i.test(w)).length;
+  if (we >= 3 && we > you * 2) add('warn', '!', 'You talk about yourself ' + we + ' times and about the customer ' + you + '. Turn some “we” into “you”');
+  else if (we + you >= 3) add('ok', '✓', 'You talk to the customer, not only about yourself');
+  $('flags').innerHTML = f.join('');
+  $('marked').innerHTML = t.split(/([\p{L}\p{N}][\p{L}\p{N}'’-]*)/u).map((p, i) => { if (i % 2 === 0) return Kit.esc(p); const l = p.toLowerCase(); if (Kit.buzz[l]) return '<mark>' + Kit.esc(p) + '</mark>'; if (Kit.filler.includes(l)) return '<mark class="f">' + Kit.esc(p) + '</mark>'; return Kit.esc(p); }).join('');
+  $('cutwrap').hidden = !bk.length;
+  $('cut').innerHTML = bk.map(k => '<b>' + Kit.esc(k) + '</b><span>' + Kit.esc(Kit.buzz[k].charAt(0).toUpperCase() + Kit.buzz[k].slice(1)) + '</span>').join('');
+  prompt(t);
+}
+function prompt(t) { $('ai').textContent = 'Here is the text of my ' + KINDS[target].replace('homepage top','homepage, the part people see first') + ':\n\n' + (t.trim() || '[paste your words]') + '\n\nRewrite it in ' + (target ? target + ' words or fewer' : 'as few words as it needs') + '. Use short, common words a customer reading in their second language would understand. Cut every empty word (innovative, solutions, quality, leading). Talk to the customer as “you”. Keep every fact true and add none. Then list what you cut and why, one line each.'; }
+document.querySelectorAll('#kinds button').forEach(b => { b.setAttribute('aria-pressed', 'false'); b.onclick = () => { target = +b.dataset.t; document.querySelectorAll('#kinds button').forEach(x => x.setAttribute('aria-pressed', x === b)); run(); }; });
+$('txt').addEventListener('input', run);
+$('ex').onclick = () => { $('txt').value = 'Welcome to Nuura Homes! We are a leading real estate company committed to providing innovative and high-quality housing solutions to all our valued customers. Our dedicated team of professionals is truly passionate about delivering a seamless and very comprehensive experience from start to finish, and we offer a wide range of properties to suit every need and every budget.'; document.querySelector('#kinds button[data-t="40"]').click(); };
+$('cpai').onclick = () => Kit.copy($('ai').textContent, $('cpai'));
+const s = Kit.get(); if (s.words) $('txt').value = s.words;
+const kb = document.querySelector('#kinds button[data-t="' + (s.wordsTarget != null ? s.wordsTarget : 30) + '"]') || document.querySelector('#kinds button');
+kb.click();
+</script></body></html>
