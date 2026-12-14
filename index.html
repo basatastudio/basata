@@ -1,47 +1,192 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Basata toolkit</title>
-<meta name="description" content="The tools Basata Studio uses to solve brand problems. Score your brand, find what is wrong, fix it. Free.">
-<meta property="og:title" content="The Basata toolkit"><meta property="og:description" content="The tools Basata Studio uses to solve brand problems. Yours, free.">
+<meta name="description" content="Free tools from Basata Studio that find what is wrong with a brand and fix it. Score your brand, then fix it one step at a time.">
+<meta property="og:title" content="The Basata toolkit"><meta property="og:description" content="Make your brand simple. Free tools, five minutes each, from Basata Studio.">
 <link rel="canonical" href="https://kit.basata.studio/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"The Basata toolkit","url":"https://kit.basata.studio/","description":"The tools Basata Studio uses to solve brand problems, free: the Basata score, One line, Colour check, Word cutter, Brand sheet, fix-it kits and the Basata it AI skill.","publisher":{"@id":"https://basata.studio/#organization","@type":"Organization","name":"Basata Studio","url":"https://basata.studio/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f5f1;--ink:#121211;--mute:#5c5852;--line:#e3e0d8;--sig:#ff7200;--card:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#121211;--ink:#f6f5f1;--mute:#a7a29a;--line:#2a2926;--card:#1b1a18}}
+:root{--paper:#f6f5f1;--paper2:#ebe7de;--ink:#121211;--mute:#5c5852;--line:#e0dbd0;--night:#121211;--night2:#1d1c1a;--on:#f3f1eb;--onm:#a7a29a;--sig:#ff7200;--card:#fff;
+--sphere:radial-gradient(circle at 35% 30%,#ffd07a,#ff8f2e 38%,#e5521a 72%,#b32a10);--ease:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.77,0,.175,1)}
+@media (prefers-color-scheme:dark){:root{--paper:#121211;--paper2:#1b1a18;--ink:#f3f1eb;--mute:#a7a29a;--line:#2c2a27;--card:#1d1c1a}}
 *{box-sizing:border-box}html,body{overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Instrument Sans",ui-sans-serif,system-ui,sans-serif;padding:0 16px}
-main{max-width:760px;margin:0 auto;padding:clamp(48px,10vw,120px) 0 64px}
-h1{font:700 clamp(38px,7vw,64px)/1.02 "Archivo",sans-serif;margin:0;letter-spacing:-.02em;text-wrap:balance}
-.dek{color:var(--mute);margin:16px 0 48px;font-size:19px;max-width:30em;text-wrap:pretty}
-.tools{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
-.t{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;color:inherit;text-decoration:none;display:grid;gap:6px;transition:border-color .15s}
-.t:hover{border-color:var(--ink)}.t:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
-.t:first-child{grid-column:1/-1}.t b{font:500 20px/1.2 "Archivo",sans-serif}.t span{color:var(--mute);font-size:15px}
-h2{font:700 clamp(24px,3vw,30px)/1.15 "Archivo",sans-serif;margin:72px 0 6px;text-wrap:balance}.lead{color:var(--mute);margin:0 0 16px}
-ol{margin:0;padding:0;list-style:none;display:grid;gap:2px}ol li{padding:14px 0;border-top:1px solid var(--line)}ol li b{font-weight:500;margin-right:6px}
-.test{margin-top:48px;font:500 clamp(20px,2.6vw,24px)/1.35 "Archivo",sans-serif;max-width:28em;text-wrap:balance}
-footer{margin-top:64px;color:var(--mute);font-size:15px}footer a{color:inherit}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body><main>
-<h1>The Basata toolkit</h1>
-<p class="dek">The tools Basata Studio uses to solve brand problems. Score your brand, find what is wrong, fix it. Yours, free.</p>
-<div class="tools">
-<a class="t" href="/score/"><b>The Basata score</b><span>Ten checks, a score out of 100, and what to fix first</span></a>
-<a class="t" href="/line/"><b>One line</b><span>Three questions, and the sentence that says what you do</span></a>
-<a class="t" href="/colours/"><b>Colour check</b><span>Count, contrast and a colour-blind view of your colours</span></a>
-<a class="t" href="/words/"><b>Word cutter</b><span>Paste your words, see the empty ones and what to cut</span></a>
-<a class="t" href="/sheet/"><b>Brand sheet</b><span>Your whole brand on one page, to print or save</span></a>
-<a class="t" href="https://github.com/basatastudio/basata/tree/main/kits"><b>Fix-it kits</b><span>The fix for the eight most common brand problems</span></a>
-<a class="t" href="https://github.com/basatastudio/basata/tree/main/skill/basata-it"><b>Basata it</b><span>The whole toolkit inside your AI, in one step</span></a>
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 "Instrument Sans",ui-sans-serif,system-ui,sans-serif}
+a{color:inherit}
+.w{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+h1,h2,h3{font-family:"Archivo",sans-serif;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-weight:700;font-size:clamp(32px,4.4vw,56px);line-height:1.02}
+p{text-wrap:pretty}
+:focus-visible{outline:2px solid var(--sig);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font:500 17px "Instrument Sans",sans-serif;text-decoration:none;transition:transform .16s var(--ease),background-color .2s}
+.btn:active{transform:scale(.97)}
+.b1{background:var(--sig);color:#121211}.b2{border:1px solid #3a3835;color:var(--on)}
+@media (hover:hover) and (pointer:fine){.b1:hover{transform:translateY(-2px)}.b2:hover{background:#ffffff12}}
+.hero{background:var(--night);color:var(--on);min-height:min(92vh,880px);display:flex;align-items:center;padding-block:96px 72px;position:relative;overflow:clip}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center;width:100%}
+.hero h1{font-weight:700;font-size:clamp(44px,5.6vw,80px);line-height:.98}
+.hero p{color:var(--onm);font-size:clamp(18px,1.6vw,21px);margin:22px 0 34px;max-width:24em}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.brand{position:absolute;top:26px;left:max(5vw,16px);font:500 15px "Instrument Sans",sans-serif;color:var(--onm);text-decoration:none}
+.stage{position:relative;aspect-ratio:4/3.2;min-width:0}
+.sign{position:absolute;inset:7% 4% 17%;border-radius:22px;background:#2a2826;overflow:hidden;transition:background-color .8s var(--io)}
+.s-g{position:absolute;inset:0;background:linear-gradient(125deg,#6a2bd1,#1aa0c9 40%,#e6334f 80%);opacity:.85;transition:opacity .8s var(--io)}
+.s-b{position:absolute;top:8%;right:6%;width:22%;aspect-ratio:1;border-radius:50%;background:#ffd400;color:#121211;display:grid;place-items:center;font:700 clamp(10px,1.1vw,14px)/1.05 "Archivo",sans-serif;text-align:center;transform:rotate(12deg);transition:opacity .6s,transform .8s var(--io)}
+.s-n{position:absolute;left:8%;top:14%;font:700 clamp(26px,3.6vw,46px)/1 "Archivo",sans-serif;color:#fff;transition:color .8s}
+.s-n i{font-style:normal;display:inline-block;width:.42em;height:.42em;border-radius:50%;background:var(--sphere);margin-left:.08em;transform:scale(0);transition:transform .7s var(--ease)}
+.s-l{position:absolute;left:8%;right:8%;top:38%;display:grid;gap:6px}
+.s-l span{font:500 clamp(12px,1.25vw,16px)/1.3 "Instrument Sans",sans-serif;color:#fff;transition:opacity .6s var(--io),transform .6s var(--io),color .8s}
+.s-l span:nth-child(2){color:#ffe14d}.s-l span:nth-child(3){color:#8ff0ff;font-style:italic}
+.s-c{position:absolute;left:8%;bottom:9%;display:flex;gap:6px}
+.s-c i{width:clamp(14px,2vw,26px);aspect-ratio:1;border-radius:50%;transition:opacity .6s,transform .6s var(--io)}
+.s-cta{position:absolute;right:8%;bottom:9%;background:#ff7200;color:#121211;border-radius:999px;padding:.5em 1.1em;font:500 clamp(12px,1.2vw,15px) "Instrument Sans",sans-serif;opacity:0;transform:translateY(8px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.s-st{position:absolute;right:8%;bottom:10%;color:#ffd400;font-size:clamp(12px,1.3vw,16px);letter-spacing:2px;transition:opacity .6s}
+.steps{position:absolute;left:4%;right:4%;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.steps span{font:500 15px "Instrument Sans",sans-serif;color:var(--onm);padding-top:12px;border-top:2px solid #34322f;transition:color .4s,border-color .4s}
+.steps span.on{color:var(--on);border-color:var(--sig)}
+.verdict{position:absolute;left:4%;top:0;font:500 15px "Instrument Sans",sans-serif;color:var(--onm);transition:color .4s}
+.k1 .s-l span:nth-child(n+2){opacity:0;transform:translateY(-6px)}
+.k2 .s-c i:nth-child(n+3){opacity:0;transform:scale(.4)}.k2 .s-g{opacity:0}.k2 .sign{background:#f3efe6}.k2 .s-n,.k2 .s-l span{color:#1f3d33}
+.k3 .s-b,.k3 .s-cta{position:absolute;right:8%;bottom:9%;background:#ff7200;color:#121211;border-radius:999px;padding:.5em 1.1em;font:500 clamp(12px,1.2vw,15px) "Instrument Sans",sans-serif;opacity:0;transform:translateY(8px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.s-st{opacity:0}.k3 .s-b{transform:rotate(12deg) scale(.6)}
+.k4 .s-n i{transform:scale(1)}.k4 .verdict{color:var(--sig)}.k4 .s-l span:first-child{transform:scale(1.25);transform-origin:left}.k4 .s-cta{opacity:1;transform:none}
+section{padding-block:clamp(80px,11vw,150px)}
+.lead{color:var(--mute);font-size:clamp(18px,1.6vw,21px);max-width:30em;margin:18px 0 0}
+.js .r{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0s)}
+.js .r.in{opacity:1;transform:none}
+.sc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center}
+.gauge{position:relative;min-width:0}
+.gauge svg{width:100%;height:auto;display:block}
+.gn{text-align:center;font:700 clamp(56px,8vw,104px)/1 "Archivo",sans-serif;margin-top:-.62em}
+.gn small{font-size:.3em;color:var(--mute);font-weight:500}
+.dots{display:flex;gap:18px;flex-wrap:wrap;margin:26px 0 30px}
+.dots span{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mute)}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.y{background:var(--ink)}.dots i.p{background:var(--sig)}
+.sc .btn,.ai .btn{background:var(--ink);color:var(--paper)}
+.alt{background:var(--paper2)}
+.m{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:56px}
+.st{background:var(--card);border-radius:20px;padding:26px 22px 18px;display:grid;align-content:start;gap:6px;min-width:0}
+.st h3{font-size:clamp(26px,2.4vw,34px);font-weight:700;display:flex;align-items:baseline;gap:10px}
+.st h3 b{font:500 15px "Instrument Sans",sans-serif;color:var(--mute)}
+.st p{margin:0 0 14px;color:var(--mute);font-size:16px}
+.tl{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding-right:4px;border-top:1px solid var(--line);text-decoration:none;font-weight:500}
+a.tl::after{content:"";width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);transition:transform .2s var(--ease);flex:none}
+@media (hover:hover) and (pointer:fine){a.tl:hover::after{transform:translateX(4px) rotate(45deg)}a.tl:hover{color:var(--sig)}}
+.tl.soon{color:var(--mute);font-weight:400}.tl.soon span{font-size:14px}
+.dark{background:var(--night);color:var(--on)}.dark .lead{color:var(--onm)}
+.kits{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px}
+.kits a{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:999px;border:1px solid #34322f;text-decoration:none;font-size:17px;transition:border-color .2s,background-color .2s,transform .16s var(--ease)}
+@media (hover:hover) and (pointer:fine){.kits a:hover{border-color:var(--sig);background:#ff72000f}}
+.kits a:active{transform:scale(.97)}
+.ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.chat{background:var(--night2);color:var(--on);border-radius:22px;padding:26px;display:grid;gap:12px;min-height:320px;align-content:start;min-width:0}
+.q,.a{max-width:88%;padding:12px 16px;border-radius:16px;font-size:16px;line-height:1.45}
+.q{justify-self:end;background:var(--sig);color:#121211;border-bottom-right-radius:4px}
+.a{background:#2c2a27;border-bottom-left-radius:4px;justify-self:start}
+.a b{font-family:"Archivo",sans-serif;font-size:22px;color:var(--sig)}
+.js .chat>*{opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.js .chat.in>*{opacity:1;transform:none}
+.js .chat.in>:nth-child(2){transition-delay:.9s}.js .chat.in>:nth-child(3){transition-delay:1.7s}.js .chat.in>:nth-child(4){transition-delay:2.4s}
+.ai .btn{margin-top:26px}
+footer{padding-block:56px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:860px){.hero .w,.sc,.ai{grid-template-columns:minmax(0,1fr)}.hero{padding-block:88px 56px}.m{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.m{grid-template-columns:minmax(0,1fr)}.steps span{font-size:13px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.js .r,.js .chat>*{opacity:1;transform:none}}
+</style></head><body>
+<script>document.documentElement.className='js'</script>
+
+<header class="hero"><a class="brand" href="https://basata.studio">Basata Studio</a>
+<div class="w">
+<div>
+<h1>Make your<br>brand simple</h1>
+<p>Free tools that find what is wrong and fix it. Five minutes each.</p>
+<div class="cta"><a class="btn b1" href="/score/">Score your brand</a><a class="btn b2" href="#tools">See the tools</a></div>
 </div>
-<h2>The Basata method</h2>
-<p class="lead">Every tool here follows the same four steps</p>
-<ol>
-<li><b>Decide</b> the one thing you stand for</li>
-<li><b>Design</b> it in the fewest parts</li>
-<li><b>Remove</b> what competes with it</li>
-<li><b>Refine</b> what remains until it reads the same everywhere</li>
-</ol>
-<p class="test">Ask three customers what your business is. If they give you the same sentence, your brand is simple.</p>
-<footer>From <a href="https://basata.studio">Basata Studio</a>. Everything here is free under CC BY 4.0, at <a href="https://github.com/basatastudio/basata">github.com/basatastudio/basata</a></footer>
-</main></body></html>
+<div class="stage" id="stage" role="img" aria-label="A cluttered sign for a made-up business becomes simple in four steps: one line, two colours, nothing extra, one accent.">
+<div class="verdict" id="vd">Before</div>
+<div class="sign">
+<div class="s-g"></div>
+<div class="s-b">No. 1<br>in town</div>
+<div class="s-n">Nuura Homes<i></i></div>
+<div class="s-l"><span>Homes for young families</span><span>Luxury living solutions!</span><span>Quality, trust, excellence</span></div>
+<div class="s-c"><i style="background:#1f3d33"></i><i style="background:#e5521a"></i><i style="background:#c9b9a0"></i><i style="background:#6a2bd1"></i><i style="background:#1aa0c9"></i><i style="background:#ffd400"></i><i style="background:#e6334f"></i></div>
+<div class="s-st">★★★★★</div>
+<div class="s-cta">Book a viewing</div>
+</div>
+<div class="steps"><span>Decide</span><span>Design</span><span>Remove</span><span>Refine</span></div>
+</div>
+</div></header>
+
+<section id="score"><div class="w sc">
+<div class="r">
+<h2>Start with your score</h2>
+<p class="lead">Ten honest checks. A number out of 100, and the three things to fix first.</p>
+<div class="dots" aria-hidden="true"><span><i class="y"></i>Yes</span><span><i class="p"></i>Partly</span><span><i></i>No</span></div>
+<a class="btn" href="/score/">Get your score</a>
+</div>
+<div class="gauge r" style="--d:.1s" id="gauge" role="img" aria-label="An example score of 70 out of 100">
+<svg viewBox="0 0 200 108" aria-hidden="true"><path d="M14 100 A86 86 0 0 1 186 100" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round"/><path id="arc" d="M14 100 A86 86 0 0 1 186 100" fill="none" stroke="#ff7200" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="30"/></svg>
+<div class="gn"><span id="gnum">70</span><small> / 100</small></div>
+</div>
+</div></section>
+
+<section class="alt" id="tools"><div class="w">
+<h2 class="r">Then fix it, one step at a time</h2>
+<p class="lead r" style="--d:.05s">Every tool is a step of the Basata method.</p>
+<div class="m">
+<div class="st r" style="--d:.05s"><h3>Decide <b>1</b></h3><p>The one thing you stand for</p><a class="tl" href="/line/">One line</a><div class="tl soon">Name tester <span>Soon</span></div><div class="tl soon">Customer picker <span>Soon</span></div></div>
+<div class="st r" style="--d:.12s"><h3>Design <b>2</b></h3><p>Give it a form in the fewest parts</p><a class="tl" href="/colours/">Colour check</a><div class="tl soon">Small logo test <span>Soon</span></div><div class="tl soon">Font pair tester <span>Soon</span></div></div>
+<div class="st r" style="--d:.19s"><h3>Remove <b>3</b></h3><p>Cut what competes with it</p><a class="tl" href="/words/">Word cutter</a><div class="tl soon">Side by side <span>Soon</span></div></div>
+<div class="st r" style="--d:.26s"><h3>Refine <b>4</b></h3><p>Make it the same everywhere</p><a class="tl" href="/sheet/">Brand sheet</a><a class="tl" href="/score/">Score again</a></div>
+</div>
+</div></section>
+
+<section class="dark"><div class="w">
+<h2 class="r">Stuck on one problem?</h2>
+<p class="lead r" style="--d:.05s">Pick it. Each fix fits on one page.</p>
+<div class="kits r" style="--d:.1s">
+<a href="https://github.com/basatastudio/basata/blob/main/kits/01-nobody-gets-what-we-do.md">Nobody gets what we do</a>
+<a href="https://github.com/basatastudio/basata/blob/main/kits/02-too-many-messages.md">Too many messages</a>
+<a href="https://github.com/basatastudio/basata/blob/main/kits/03-weak-name.md">A weak name</a>
+<a href="https://github.com/basatastudio/basata/blob/main/kits/04-logo-fails-small.md">The logo fails small</a>
+<a href="https://github.com/basatastudio/basata/blob/main/kits/05-too-many-colours.md">Too many colours</a>
+<a href="https://github.com/basatastudio/basata/blob/main/kits/06-looks-different-everywhere.md">Looks different everywhere</a>
+<a href="https://github.com/basatastudio/basata/blob/main/kits/07-looks-cheap.md">It looks cheap</a>
+<a href="https://github.com/basatastudio/basata/blob/main/kits/08-looks-like-competitors.md">Looks like everyone else</a>
+</div>
+</div></section>
+
+<section><div class="w ai">
+<div class="r">
+<h2>Or hand it to your AI</h2>
+<p class="lead">Basata it gives your AI the whole method. Two words, the Basata answer.</p>
+<a class="btn" href="https://github.com/basatastudio/basata/tree/main/skill/basata-it">Get Basata it</a>
+</div>
+<div class="chat" id="chat" role="img" aria-label="An example chat: someone asks their AI to score their brand the Basata way and gets a score and what to fix first">
+<div class="q">Basata it: score my brand, nuurahomes.com</div>
+<div class="a"><b>55</b> / 100. Scattered</div>
+<div class="a">Fix first: one message, colours, a written guideline</div>
+<div class="a">Start here: say what you do in one line. I'll help.</div>
+</div>
+</div></section>
+
+<footer><div class="w"><span>Free under CC BY 4.0. Nothing you type leaves your device</span><span>From <a href="https://basata.studio">Basata Studio</a>, open on <a href="https://github.com/basatastudio/basata">GitHub</a></span></div></footer>
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const st = document.getElementById('stage'), vd = document.getElementById('vd'), sp = st.querySelectorAll('.steps span');
+const names = ['Before', 'Decide: one line, not three', 'Design: two colours, one accent', 'Remove: nothing extra', 'Refine: simple, the same everywhere'];
+let k = 0;
+function show(n) { st.className = 'stage ' + Array.from({ length: n + 1 }, (_, i) => 'k' + i).join(' '); vd.textContent = names[n]; sp.forEach((s, i) => s.classList.toggle('on', i < n)); }
+if (reduce) show(4); else { show(0); setInterval(() => { k = (k + 1) % 7; show(Math.min(k, 4)); }, 1900); }
+const arc = document.getElementById('arc'), num = document.getElementById('gnum');
+if (!reduce) { arc.setAttribute('stroke-dashoffset', 100); num.textContent = 0; }
+function count() { const t0 = performance.now();
+  (function f(t) { const p = Math.min(1, (t - t0) / 1400), v = Math.round(70 * (1 - Math.pow(1 - p, 3))); num.textContent = v; arc.setAttribute('stroke-dashoffset', 100 - v); if (p < 1) requestAnimationFrame(f); })(t0); }
+const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target); if (e.target.id === 'gauge' && !reduce) count(); }), { threshold: .25 });
+document.querySelectorAll('.r,#chat').forEach(el => io.observe(el));
+}
+</script>
+</body></html>
