@@ -1,5 +1,7 @@
 # Fix-it kits
 
+Not sure which? [Score your brand](https://kit.basata.studio/score/) first: it tells you which kit to open.
+
 Pick the problem you have. Each kit gives you a check that scores it, the fix, a prompt for your AI, and a way to know it's done.
 
 | | Problem | You notice |

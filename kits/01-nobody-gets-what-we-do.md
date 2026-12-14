@@ -33,4 +33,4 @@ My business: [paste homepage or bio]. Write the one sentence a stranger needs to
 Three strangers give the same sentence back.
 
 ---
-[All kits](README.md) · [The method](../README.md) · *Basata method, Basata Studio, basata.studio*
+[Score your whole brand](https://kit.basata.studio/score/) · [All kits](README.md) · [The method](../README.md) · *Basata method, Basata Studio, basata.studio*

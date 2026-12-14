@@ -34,4 +34,4 @@ Here is our [homepage / profile / price list]: [paste or describe]. List everyth
 A stranger guesses a higher price than before.
 
 ---
-[All kits](README.md) · [The method](../README.md) · *Basata method, Basata Studio, basata.studio*
+[Score your whole brand](https://kit.basata.studio/score/) · [All kits](README.md) · [The method](../README.md) · *Basata method, Basata Studio, basata.studio*

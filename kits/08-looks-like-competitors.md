@@ -33,4 +33,4 @@ We are [business] competing with [competitors]. Here is how we present ourselves
 With names covered, people still pick yours.
 
 ---
-[All kits](README.md) · [The method](../README.md) · *Basata method, Basata Studio, basata.studio*
+[Score your whole brand](https://kit.basata.studio/score/) · [All kits](README.md) · [The method](../README.md) · *Basata method, Basata Studio, basata.studio*

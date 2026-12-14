@@ -32,4 +32,4 @@ Here are all our slogans and where they appear: [list]. Pick the one we should k
 Every channel carries the same one line.
 
 ---
-[All kits](README.md) · [The method](../README.md) · *Basata method, Basata Studio, basata.studio*
+[Score your whole brand](https://kit.basata.studio/score/) · [All kits](README.md) · [The method](../README.md) · *Basata method, Basata Studio, basata.studio*

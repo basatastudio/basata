@@ -32,4 +32,4 @@ Our name is [name], we do [business] in [market, languages]. Tell me in plain wo
 Strangers spell it and guess the business correctly.
 
 ---
-[All kits](README.md) · [The method](../README.md) · *Basata method, Basata Studio, basata.studio*
+[Score your whole brand](https://kit.basata.studio/score/) · [All kits](README.md) · [The method](../README.md) · *Basata method, Basata Studio, basata.studio*

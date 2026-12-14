@@ -33,4 +33,4 @@ Here are 5 of our touchpoints: [describe or attach]. Tell me what differs betwee
 A stranger links all five to one business at a glance.
 
 ---
-[All kits](README.md) · [The method](../README.md) · *Basata method, Basata Studio, basata.studio*
+[Score your whole brand](https://kit.basata.studio/score/) · [All kits](README.md) · [The method](../README.md) · *Basata method, Basata Studio, basata.studio*

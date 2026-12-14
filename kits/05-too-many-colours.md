@@ -33,4 +33,4 @@ Here are the colours we use: [hex codes or screenshots]. Reduce them to five wit
 Ten random pieces use only the five.
 
 ---
-[All kits](README.md) · [The method](../README.md) · *Basata method, Basata Studio, basata.studio*
+[Score your whole brand](https://kit.basata.studio/score/) · [All kits](README.md) · [The method](../README.md) · *Basata method, Basata Studio, basata.studio*

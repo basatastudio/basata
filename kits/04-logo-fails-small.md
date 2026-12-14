@@ -37,4 +37,4 @@ Here is my logo: [describe or attach]. Run the 16-pixel and one-colour test. Tel
 The mark reads at 16px in one colour.
 
 ---
-[All kits](README.md) · [The method](../README.md) · *Basata method, Basata Studio, basata.studio*
+[Score your whole brand](https://kit.basata.studio/score/) · [All kits](README.md) · [The method](../README.md) · *Basata method, Basata Studio, basata.studio*
