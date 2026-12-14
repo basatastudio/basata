@@ -1,0 +1,154 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Colour check</title>
+<meta name="description" content="Paste your brand colours. See how many you really have, which ones repeat, which pairs are readable, and how they look to colour-blind customers. Free, from Basata Studio.">
+<meta property="og:title" content="Colour check"><meta property="og:description" content="Paste your hex codes. Count, contrast, roles and a colour-blind view. Free, from Basata Studio.">
+<link rel="canonical" href="https://kit.basata.studio/colours/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/kit.css">
+<style>
+.cl{display:grid;gap:8px}
+.cr{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.2fr) 44px;gap:8px;align-items:center}
+.cr input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;padding:0;background:none;cursor:pointer}
+.cr input[type=color]::-webkit-color-swatch-wrapper{padding:3px}.cr input[type=color]::-webkit-color-swatch{border:0;border-radius:7px}
+.cr button{padding:0;background:transparent;color:var(--mute);border-color:var(--line);font-size:20px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;font-size:13px;min-width:100%}
+th,td{padding:6px;text-align:center;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--mute);white-space:nowrap}
+.sw{display:inline-block;width:18px;height:18px;border-radius:5px;vertical-align:middle;border:1px solid var(--line)}
+.cell{border-radius:8px;padding:8px 4px;min-width:64px}
+.cell b{display:block;font:700 18px/1 "Archivo",sans-serif}
+.cell span{display:block;font-size:12px;margin-top:4px}
+.strips{display:grid;gap:10px}
+.strip{display:grid;grid-template-columns:minmax(0,9em) 1fr;gap:10px;align-items:center;font-size:15px}
+.chips{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.chips i{flex:1}
+.pv{border-radius:16px;padding:24px;display:grid;gap:12px;border:1px solid var(--line)}
+.pv h3{font:700 26px/1.15 "Archivo",sans-serif;margin:0}
+.pv .pb{justify-self:start;border-radius:10px;padding:10px 16px;font-weight:500}
+.pv .band{height:10px;border-radius:5px}
+</style>
+</head><body><main>
+<h1>Colour check</h1>
+<p class="dek">Paste your colours. See how many you really use, which ones repeat, which pairs people can read, and what colour-blind customers see.</p>
+
+<div class="c">
+<label for="paste">Paste your hex codes<small>From your website, guideline or design file. Any text works; the codes are picked out</small></label>
+<textarea id="paste" style="min-height:90px" placeholder="#f6f5f1  #121211  #1e4d3a  #ff7200"></textarea>
+<div class="row"><button type="button" id="use">Use these</button><button type="button" class="ghost" id="ex">Try an example</button></div>
+</div>
+
+<div class="c" style="margin-top:10px"><h3>Your colours and their jobs</h3><div class="cl" id="list"></div><div class="row"><button type="button" class="ghost" id="add">Add a colour</button></div></div>
+
+<section class="out" aria-live="polite" style="margin-top:20px"><div class="big" id="verdict">Add your colours</div><div class="mute" id="vsub"></div></section>
+
+<div class="c" style="margin-top:14px" aria-live="polite"><h3>Checks</h3><div id="flags" class="stack"><div class="hint">The checks appear when you add colours</div></div></div>
+
+<h2>Which pairs can people read</h2>
+<p class="hint">Text colour across the top, background down the side. Body text needs 4.5 or more; big headlines need 3</p>
+<div class="tw" id="grid"></div>
+
+<h2>What colour-blind customers see</h2>
+<p class="hint">About 1 in 12 men cannot tell some colours apart. If two of your colours merge here, never let colour alone carry the message</p>
+<div class="strips" id="cvd"></div>
+
+<h2>Your colours at work</h2>
+<div id="pv"></div>
+
+<footer><span>Next: <a href="/sheet/">put your colours on your brand sheet</a>, or read the <a href="https://github.com/basatastudio/basata/blob/main/kits/05-too-many-colours.md">too many colours kit</a></span><span>Part of <a href="/">the Basata toolkit</a>, free from <a href="https://basata.studio">Basata Studio</a>. Your colours stay on this device</span></footer>
+</main>
+<script src="/assets/kit.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const ROLES = ['Background', 'Text', 'Brand', 'Accent', 'Neutral', 'No job yet'];
+let C = [];
+const norm = h => { h = h.replace('#', '').toLowerCase(); if (h.length === 3) h = h.split('').map(x => x + x).join(''); return /^[0-9a-f]{6}$/.test(h) ? '#' + h : null; };
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const lin = v => { v /= 255; return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); };
+const unlin = v => { v = v <= .0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - .055; return Math.round(Math.max(0, Math.min(1, v)) * 255); };
+const lum = h => { const [r, g, b] = rgb(h).map(lin); return .2126 * r + .7152 * g + .0722 * b; };
+const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+const lab = h => { let [r, g, b] = rgb(h).map(lin); let x = (r * .4124 + g * .3576 + b * .1805) / .95047, y = r * .2126 + g * .7152 + b * .0722, z = (r * .0193 + g * .1192 + b * .9505) / 1.08883;
+  const f = t => t > .008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116; x = f(x); y = f(y); z = f(z); return [116 * y - 16, 500 * (x - y), 200 * (y - z)]; };
+const dE = (a, b) => { const p = lab(a), q = lab(b); return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); };
+const sat = h => { const [r, g, b] = rgb(h); const mx = Math.max(r, g, b), mn = Math.min(r, g, b); return mx ? (mx - mn) / mx : 0; };
+const toHex = a => '#' + a.map(v => v.toString(16).padStart(2, '0')).join('');
+const SIM = { 'Red-blind': [[.11238, .88762, 0], [.11238, .88762, 0], [.00401, -.00401, 1]], 'Green-blind': [[.29275, .70725, 0], [.29275, .70725, 0], [-.02234, .02234, 1]], 'Blue-blind': [[1, .1273, -.1273], [0, .8739, .1261], [0, .8739, .1261]] };
+const sim = (h, m) => { const v = rgb(h).map(lin); return toHex(m.map(r => unlin(r[0] * v[0] + r[1] * v[1] + r[2] * v[2]))); };
+
+function guessRoles(list) {
+  const out = list.map(h => ({ hex: h, role: 'Brand' }));
+  if (!out.length) return out;
+  const byL = [...out].sort((a, b) => lum(b.hex) - lum(a.hex));
+  byL[0].role = 'Background'; if (byL.length > 1) byL[byL.length - 1].role = 'Text';
+  const rest = out.filter(o => o.role === 'Brand');
+  if (rest.length) { const s = [...rest].sort((a, b) => sat(b.hex) - sat(a.hex)); if (sat(s[0].hex) > .55) s[0].role = 'Accent'; rest.filter(o => o.role === 'Brand' && sat(o.hex) < .12).forEach(o => o.role = 'Neutral'); }
+  return out;
+}
+function parse(t) { const seen = new Set(); return (t.match(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b|\b[0-9a-fA-F]{6}\b/g) || []).map(norm).filter(h => h && !seen.has(h) && seen.add(h)); }
+
+function drawList() {
+  $('list').innerHTML = '';
+  C.forEach((c, i) => {
+    const r = document.createElement('div'); r.className = 'cr';
+    r.innerHTML = '<input type="color" aria-label="Colour ' + (i + 1) + '" value="' + c.hex + '"><input type="text" aria-label="Hex code ' + (i + 1) + '" value="' + c.hex + '"><select aria-label="Job of colour ' + (i + 1) + '">' + ROLES.map(x => '<option' + (x === c.role ? ' selected' : '') + '>' + x + '</option>').join('') + '</select><button type="button" aria-label="Remove colour ' + (i + 1) + '">×</button>';
+    const [pick, txt, sel, del] = r.children;
+    pick.oninput = () => { c.hex = pick.value; txt.value = c.hex; draw(); };
+    txt.onchange = () => { const h = norm(txt.value); if (h) { c.hex = h; pick.value = h; draw(); } else txt.value = c.hex; };
+    sel.onchange = () => { c.role = sel.value; draw(); };
+    del.onclick = () => { C.splice(i, 1); drawList(); draw(); };
+    $('list').appendChild(r);
+  });
+}
+
+function draw() {
+  Kit.set({ colours: C });
+  const n = C.length, f = [];
+  const add = (cls, icon, txt) => f.push('<div class="flag"><span class="' + cls + '">' + icon + '</span><span>' + txt + '</span></div>');
+  if (!n) { $('verdict').textContent = 'Add your colours'; $('vsub').textContent = ''; $('flags').innerHTML = '<div class="hint">The checks appear when you add colours</div>'; $('grid').innerHTML = ''; $('cvd').innerHTML = ''; $('pv').innerHTML = ''; return; }
+  $('verdict').textContent = n <= 5 ? n + (n === 1 ? ' colour. A system' : ' colours. A system') : n <= 7 ? n + ' colours. Drifting' : n + ' colours. No system yet';
+  $('vsub').textContent = n <= 5 ? 'Five or fewer, each with a job, is what people remember' : 'Keep five: two brand colours, two neutrals, one accent';
+  const sw = h => '<span class="sw" style="background:' + h + '"></span> ' + h;
+  const pairs = [];
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (dE(C[i].hex, C[j].hex) < 10) pairs.push([C[i].hex, C[j].hex]);
+  pairs.forEach(p => add('warn', '!', sw(p[0]) + ' and ' + sw(p[1]) + ' look almost the same. Keep one'));
+  if (!pairs.length && n > 1) add('ok', '✓', 'No two colours are near copies');
+  const jobless = C.filter(c => c.role === 'No job yet').length;
+  if (jobless) add('warn', '!', jobless + ' colour' + (jobless > 1 ? 's have' : ' has') + ' no job. A colour without a job is decoration. Give it one or drop it');
+  const acc = C.filter(c => c.role === 'Accent').length;
+  if (acc > 1) add('warn', '!', acc + ' accents. Keep one, and use it once per page');
+  else if (acc === 1) add('ok', '✓', 'One accent. Use it once per page, for the thing you want clicked or noticed');
+  const bg = C.filter(c => c.role === 'Background'), tx = C.filter(c => c.role === 'Text');
+  if (!bg.length) add('warn', '!', 'No background colour chosen');
+  if (!tx.length) add('warn', '!', 'No text colour chosen');
+  bg.forEach(b => tx.forEach(t => { const r = ratio(b.hex, t.hex); if (r < 4.5) add('bad', '✕', 'Text ' + sw(t.hex) + ' on ' + sw(b.hex) + ' is hard to read (' + r.toFixed(1) + '). Body text needs 4.5'); else add('ok', '✓', 'Text on background reads well (' + r.toFixed(1) + ')'); }));
+  const ac = C.find(c => c.role === 'Accent');
+  if (ac && bg[0]) { const r = ratio(ac.hex, bg[0].hex); if (r < 3) add('warn', '!', 'Your accent is faint on your background (' + r.toFixed(1) + '). Buttons and links need 3 or more'); }
+  let merged = [];
+  Object.entries(SIM).forEach(([k, m]) => { for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (dE(C[i].hex, C[j].hex) >= 10 && dE(sim(C[i].hex, m), sim(C[j].hex, m)) < 10) merged.push([k, C[i].hex, C[j].hex]); });
+  if (merged.length) { const m = merged[0]; add('warn', '!', 'For ' + m[0].toLowerCase() + ' customers, ' + sw(m[1]) + ' and ' + sw(m[2]) + ' look the same' + (merged.length > 1 ? ', and ' + (merged.length - 1) + ' more pair' + (merged.length > 2 ? 's' : '') : '')); }
+  else if (n > 1) add('ok', '✓', 'Your colours stay apart for colour-blind customers');
+  $('flags').innerHTML = f.join('');
+
+  let g = '<table><tr><th></th>' + C.map(c => '<th>' + sw(c.hex) + '</th>').join('') + '</tr>';
+  C.forEach(b => { g += '<tr><th>' + sw(b.hex) + '</th>' + C.map(t => { if (t === b) return '<td></td>'; const r = ratio(b.hex, t.hex), l = r >= 4.5 ? 'Text' : r >= 3 ? 'Big only' : 'No'; return '<td><div class="cell" style="background:' + b.hex + ';color:' + t.hex + '"><b>Aa</b><span>' + r.toFixed(1) + ' ' + l + '</span></div></td>'; }).join('') + '</tr>'; });
+  $('grid').innerHTML = g + '</table>';
+
+  const strip = (label, fn) => '<div class="strip"><span>' + label + '</span><div class="chips">' + C.map(c => '<i style="background:' + fn(c.hex) + '"></i>').join('') + '</div></div>';
+  $('cvd').innerHTML = strip('Normal sight', h => h) + Object.entries(SIM).map(([k, m]) => strip(k, h => sim(h, m))).join('');
+
+  const B = (bg[0] || [...C].sort((a, b) => lum(b.hex) - lum(a.hex))[0]).hex;
+  const T = (tx[0] || [...C].sort((a, b) => ratio(B, b.hex) - ratio(B, a.hex))[0]).hex;
+  const A = (ac || C.find(c => c.role === 'Brand') || C.find(c => c.hex !== B && c.hex !== T) || { hex: T }).hex;
+  const AT = ratio(A, '#ffffff') >= ratio(A, '#121211') ? '#ffffff' : '#121211';
+  const brands = C.filter(c => c.role === 'Brand').map(c => c.hex);
+  $('pv').innerHTML = '<div class="pv" style="background:' + B + ';color:' + T + '"><div class="band" style="background:' + (brands[0] || A) + '"></div><h3>Your headline here</h3><p style="margin:0">This is how a paragraph of body text looks in your colours, on your background.</p><span class="pb" style="background:' + A + ';color:' + AT + '">Book now</span></div>';
+}
+
+$('use').onclick = () => { const l = parse($('paste').value); if (l.length) { C = guessRoles(l); drawList(); draw(); } };
+$('paste').addEventListener('paste', () => setTimeout(() => $('use').click(), 0));
+$('ex').onclick = () => { $('paste').value = '#f4f1ea  #1a1a1a  #1e4d3a  #2a5c46  #e85d04  #ff7b00  #9aa0a6  #c0392b'; $('use').click(); };
+$('add').onclick = () => { C.push({ hex: '#888888', role: 'No job yet' }); drawList(); draw(); };
+const saved = Kit.get().colours; if (Array.isArray(saved) && saved.length) { C = saved.filter(c => c && norm(c.hex)).map(c => ({ hex: norm(c.hex), role: ROLES.includes(c.role) ? c.role : 'No job yet' })); drawList(); }
+draw();
+</script></body></html>
