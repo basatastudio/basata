@@ -24,9 +24,9 @@ Every tool runs in your browser. Nothing you type leaves your device.
 
 ---
 
-## How the tools think
+## The Basata method
 
-Every tool here follows four steps.
+Every tool here follows the same four steps.
 
 | | Step | In one line |
 |---|---|---|
