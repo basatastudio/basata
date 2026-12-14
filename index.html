@@ -88,6 +88,8 @@ a.tl::after{content:"";width:8px;height:8px;border-top:2px solid currentColor;bo
 .js .chat.in>*{opacity:1;transform:none}
 .js .chat.in>:nth-child(2){transition-delay:.9s}.js .chat.in>:nth-child(3){transition-delay:1.7s}.js .chat.in>:nth-child(4){transition-delay:2.4s}
 .ai .btn{margin-top:26px}
+.lz{display:grid;gap:8px;text-decoration:none}.lz span{font:700 clamp(20px,2.4vw,30px)/1.1 "Archivo",sans-serif;letter-spacing:-.02em;padding:14px 0;border-top:1px solid var(--line);color:var(--mute);transition:color .2s}.lz span:first-child{color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.lz:hover span{color:var(--ink)}}
 footer{padding-block:56px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
 footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media (max-width:860px){.hero .w,.sc,.ai{grid-template-columns:minmax(0,1fr)}.hero{padding-block:88px 56px}.m{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -140,6 +142,15 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="st r" style="--d:.19s"><h3>Remove <b>3</b></h3><p>Cut what competes with it</p><a class="tl" href="/words/">Word cutter</a><div class="tl soon">Side by side <span>Soon</span></div></div>
 <div class="st r" style="--d:.26s"><h3>Refine <b>4</b></h3><p>Make it the same everywhere</p><a class="tl" href="/sheet/">Brand sheet</a><a class="tl" href="/score/">Score again</a></div>
 </div>
+</div></section>
+
+<section><div class="w ai">
+<div class="r">
+<h2>Learn it in ten minutes</h2>
+<p class="lead">Short lessons, one idea each, with before and after you can drag.</p>
+<a class="btn" href="/lessons/say-one-thing/">Start lesson 1</a>
+</div>
+<a class="lz r" href="/lessons/" style="--d:.1s" aria-label="All lessons"><span>Say one thing</span><span>One line, everywhere</span><span>Small is the real size</span><span>Five colours, each with a job</span><span>Be the odd one out</span></a>
 </div></section>
 
 <section class="dark"><div class="w">
