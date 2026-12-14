@@ -4,6 +4,10 @@
 
 ## Check it (2 minutes)
 
+**Fastest:** choose your logo in the free [16-pixel logo test](https://basata.studio/simplicity/logo-test/). It shows your mark at 16 pixels, in one colour and from across the street, then asks four questions. Your file never leaves your device.
+
+Or by hand:
+
 1. Shrink the logo to 16 pixels wide.
 2. Print it in one colour, black on white.
 
