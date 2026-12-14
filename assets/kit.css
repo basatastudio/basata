@@ -31,3 +31,10 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 .prompt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
 footer{margin-top:56px;color:var(--mute);font-size:15px;display:grid;gap:6px}footer a{color:inherit}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.hd{background:#121211;color:#f3f1eb;box-shadow:0 0 0 100vmax #121211;clip-path:inset(0 -100vmax);padding:20px 0 clamp(40px,6vw,72px);margin:calc(-1*clamp(40px,8vw,96px)) 0 40px}
+.hd nav{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:#a7a29a;margin-bottom:clamp(40px,7vw,88px)}
+.hd nav a{text-decoration:none;color:#a7a29a}.hd nav a:hover{color:#f3f1eb}.hd nav span{color:#ff7200}
+.hd h1{font-size:clamp(40px,7vw,76px)}.hd .dek{color:#a7a29a;margin-bottom:0;font-size:clamp(17px,1.6vw,20px)}
+.c{transition:border-color .2s}.c:focus-within{border-color:#ff7200}
+.out{animation:pop .5s cubic-bezier(.23,1,.32,1) both}@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.out{animation:none}}
