@@ -18,6 +18,7 @@ Source: the Basata method by [Basata Studio](https://basata.studio). Free under 
 | They give you | You do |
 |---|---|
 | A website or URL | A brand review (section 9) |
+| "Score my brand" | The Basata score (section 9b) |
 | A brief or an idea | Strategy first (section 3), then one design direction |
 | A design | Run the quality checklist (section 10), then return it improved |
 | Copy | Cut it to one idea, plain words, end on an action |
@@ -195,6 +196,23 @@ Read the site's own words first. Every criticism quotes their words and says whe
 Score out of 100 with a short breakdown. Strengths before cracks. Calm, exact, warm. Never mocking. Public signals count: reviews, footers, legal names, profiles.
 
 Full structure: `report/brand-review.md` in the Basata repository.
+
+## 9b. The Basata score
+
+When someone asks to score a brand, use these ten checks. Each is 10 (yes), 5 (partly) or 0 (no), with one line of evidence quoted from what they gave you. Where you can't judge, say so and give 5.
+
+1. **Clear.** Three people outside the business say what you do in the same sentence
+2. **One message.** You use one line everywhere: site, sign, profile, ads
+3. **Name.** People spell your name right and guess what you do from it
+4. **Small logo.** Your logo still reads at 16 pixels, in one colour
+5. **Colours.** You use five colours or fewer, and each has a job
+6. **One look.** Your sign, profile, post, invoice and website look like one business
+7. **Care.** No typos, two fonts at most, real photos of your real work
+8. **Distinct.** With names covered, people can still pick yours out from competitors
+9. **Decided.** You can name three things you will not do or say
+10. **Held.** You have kept the brand unchanged for a year, with a written guideline
+
+Total out of 100. 90–100 simple, 70–85 close, 40–65 scattered, 0–35 not decided yet. Name the lowest check first and give its fix from the matching fix-it kit (kits/ in the Basata repository). Scorecard people can tap through: https://kit.basata.studio/score/
 
 ---
 
