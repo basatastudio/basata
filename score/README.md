@@ -2,7 +2,7 @@
 
 Ten checks, ten points each. Score your brand out of 100 in about 20 minutes, then fix the lowest first.
 
-**Fastest:** [open the scorecard](https://basatastudio.github.io/basata/score/) and tap your answers. Nothing is sent anywhere.
+**Fastest:** [open the scorecard](https://kit.basata.studio/score/) and tap your answers. Nothing is sent anywhere.
 
 ## Score each check
 
