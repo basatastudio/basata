@@ -20,18 +20,28 @@ This repository is the Basata method, open. Use it with your own hands, or hand 
 
 Then read [the principles](principles.md): ten rules that sit under every step.
 
+## Fix a problem now
+
+Pick what is wrong and open its kit. Each one scores the problem, gives the fix and a prompt for your AI.
+
+| Problem | Kit |
+|---|---|
+| Nobody gets what we do | [Open](kits/01-nobody-gets-what-we-do.md) |
+| Too many messages | [Open](kits/02-too-many-messages.md) |
+| A weak or confusing name | [Open](kits/03-weak-name.md) |
+| The logo fails small | [Open](kits/04-logo-fails-small.md) |
+| Too many colours | [Open](kits/05-too-many-colours.md) |
+| Looks different everywhere | [Open](kits/06-looks-different-everywhere.md) |
+| It looks cheap | [Open](kits/07-looks-cheap.md) |
+| Looks like everyone else | [Open](kits/08-looks-like-competitors.md) |
+
 ## Use it in two minutes
 
-**With an AI: install Basata it in one step**
+**With an AI (Claude, ChatGPT, Gemini, Cursor)**
 
-| Where | One step |
-|---|---|
-| Claude app | Download [basata-it.skill](https://basata.studio/basata-it.skill), then add it in Settings, Capabilities, Skills |
-| Claude Code | `curl -fsSL https://raw.githubusercontent.com/basatastudio/basata/main/install.sh \| sh` |
-| Cursor | In your project: `curl -fsSL https://raw.githubusercontent.com/basatastudio/basata/main/install.sh \| sh -s cursor` |
-| ChatGPT, Gemini, any other | Paste [`skill/basata-it/SKILL.md`](skill/basata-it/SKILL.md) into the chat |
-
-Then say: *Basata it.* Give it your website, your brief or your design.
+1. Open [`skill/basata-it/SKILL.md`](skill/basata-it/SKILL.md).
+2. Paste it into your assistant, or install it as a skill.
+3. Say: *Basata it.* Then give it your website, your brief or your design.
 
 **By hand**
 
@@ -42,13 +52,13 @@ Then say: *Basata it.* Give it your website, your brief or your design.
 ## What is inside
 
 ```
+kits/        Fix-it kits for the eight most common brand problems
 method/      The four steps, with questions and tests
 principles   The ten rules
 skill/       Basata it: a drop-in AI skill for strategy, design and review
 prompts/     Copy-paste prompts: audit, naming, positioning, identity, review
 templates/   Brief, one-page strategy, identity checklist, guideline
 report/      How a Basata brand review is structured
-install.sh   One-step install of the skill
 ```
 
 ## The test
