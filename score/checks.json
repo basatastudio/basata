@@ -1,0 +1,62 @@
+[
+ {
+  "name": "Clear",
+  "check": "Three people outside the business say what you do in the same sentence",
+  "how": "Ask three people to read your homepage or bio for 10 seconds, then tell you what you do",
+  "fix": "kits/01-nobody-gets-what-we-do.md"
+ },
+ {
+  "name": "One message",
+  "check": "You use one line everywhere: site, sign, profile, ads",
+  "how": "List every slogan and claim you use. One is a pass",
+  "fix": "kits/02-too-many-messages.md"
+ },
+ {
+  "name": "Name",
+  "check": "People spell your name right and guess what you do from it",
+  "how": "Say the name once to three people. Ask them to write it and guess the business",
+  "fix": "kits/03-weak-name.md"
+ },
+ {
+  "name": "Small logo",
+  "check": "Your logo still reads at 16 pixels, in one colour",
+  "how": "Run the 16-pixel logo test at basata.studio/simplicity/logo-test/",
+  "fix": "kits/04-logo-fails-small.md"
+ },
+ {
+  "name": "Colours",
+  "check": "You use five colours or fewer, and each has a job",
+  "how": "Count the colours in your last ten posts, flyers and slides",
+  "fix": "kits/05-too-many-colours.md"
+ },
+ {
+  "name": "One look",
+  "check": "Your sign, profile, post, invoice and website look like one business",
+  "how": "Put five screenshots side by side",
+  "fix": "kits/06-looks-different-everywhere.md"
+ },
+ {
+  "name": "Care",
+  "check": "No typos, two fonts at most, real photos of your real work",
+  "how": "Read your homepage and price list as a new customer would",
+  "fix": "kits/07-looks-cheap.md"
+ },
+ {
+  "name": "Distinct",
+  "check": "With names covered, people can still pick yours out from competitors",
+  "how": "Put your homepage next to three competitors and cover the names",
+  "fix": "kits/08-looks-like-competitors.md"
+ },
+ {
+  "name": "Decided",
+  "check": "You can name three things you will not do or say",
+  "how": "Write them down. If you can't, the strategy isn't decided",
+  "fix": "method/1-decide.md"
+ },
+ {
+  "name": "Held",
+  "check": "You have kept the brand unchanged for a year, with a written guideline",
+  "how": "Check the date of your last change and whether a guideline exists",
+  "fix": "method/4-refine.md"
+ }
+]
