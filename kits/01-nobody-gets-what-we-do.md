@@ -2,7 +2,7 @@
 
 **You notice:** People ask "so what do you actually do?" after reading your site, bio or card.
 
-**Fastest:** answer three questions in the free [One line](https://kit.basata.studio/line/) tool. It builds the sentence and checks it for length and empty words.
+**Fastest:** answer three questions in the free [One line](https://kit.basata.studio/line/) tool. It builds the sentence and checks it for length and empty words. Not sure who it is for? Start with the [Customer picker](https://kit.basata.studio/customer/).
 
 | Step of the method | Time | You leave with | Tool |
 |---|---|---|---|
