@@ -1,0 +1,134 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One line, everywhere</title>
+<meta name="description" content="Lesson 2 of the Basata method: why saying the same line in every place is what makes people remember it, shown with before and after examples.">
+<meta property="og:title" content="One line, everywhere"><meta property="og:description" content="Lesson 2 of the Basata method. Ten minutes, free, from Basata Studio.">
+<link rel="canonical" href="https://kit.basata.studio/lessons/one-line-everywhere/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lessons/lesson.css">
+<style>
+:root{--cream:#f3efe6;--crust:#5a3415;--dot:radial-gradient(circle at 35% 30%,#ffd07a,#ff8f2e 38%,#e5521a 72%,#b32a10)}
+/* five places */
+.pl{display:grid;gap:0;margin-top:40px;max-width:880px}
+.pl div{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr);gap:18px;align-items:baseline;padding:14px 0;border-top:1px solid #2c2a27}
+.pl small{font-size:clamp(15px,1.4vw,18px);color:var(--onm)}
+.pl p{margin:0;display:grid;font:500 clamp(20px,2.6vw,34px)/1.15 "Archivo",sans-serif;letter-spacing:-.015em;min-width:0}
+.pl p span{grid-area:1/1;transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(1.2s + var(--i)*.18s)}
+.pl p .k{opacity:0;transform:translateY(12px);color:var(--on)}
+.s.on .pl p .x{opacity:0;transform:translateY(-12px)}
+.s.on .pl p .k{opacity:1;transform:none;transition-delay:calc(1.5s + var(--i)*.18s)}
+/* three surfaces */
+.tri{position:absolute;inset:0;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3%;padding:5%;align-items:stretch}
+.tri>div{border-radius:12px;position:relative;overflow:hidden;display:grid;align-content:center;padding:8% 9%;min-width:0}
+.tri .lb{position:absolute;top:6%;left:9%;font:500 clamp(9px,1vw,13px) "Instrument Sans",sans-serif;opacity:.7}
+.tri b{display:block;font:700 clamp(13px,2.2vw,30px)/1 "Archivo",sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.tri em{display:block;font:500 clamp(10px,1.25vw,17px)/1.25 "Instrument Sans",sans-serif;font-style:normal;margin-top:8%}
+.b-bg{background:#151a3a}
+.tri.b .t1{background:#c8102e;color:#fff}.tri.b .t1 b{font-family:Georgia,serif;text-shadow:2px 2px 0 #ffd400}.tri.b .t1 em{color:#ffe14d}
+.tri.b .t2{background:linear-gradient(160deg,#ff5fa2,#ffb347);color:#2a1030}.tri.b .t2 b{font-family:"Brush Script MT",cursive;font-weight:400;font-size:clamp(15px,2.6vw,34px)}
+.tri.b .t3{background:#0f7a3c;color:#fff}.tri.b .t3 b{font-family:Impact,sans-serif;font-weight:400;letter-spacing:.02em}.tri.b .t3 em{font-style:italic}
+.a-bg{background:#e9e3d6}
+.tri.a>div{background:var(--cream);color:var(--crust)}
+.tri.a b i{display:inline-block;width:.3em;height:.3em;border-radius:50%;background:var(--dot);margin-left:.06em}
+/* poster */
+.pst{position:absolute;inset:0;display:grid;align-content:center;padding:6% 8%;font-family:"Archivo",sans-serif}
+.pst.b{background:#ffd400;color:#c8102e}
+.pst.b .n{max-width:72%;font:700 clamp(28px,6vw,84px)/.9 Impact,"Archivo",sans-serif;transform:rotate(-3deg);transform-origin:left}
+.pst.b .l{font:500 clamp(11px,1.6vw,21px)/1.35 "Instrument Sans",sans-serif;color:#121211;margin-top:3%}
+.pst.b .bd{position:absolute;top:8%;right:6%;width:20%;aspect-ratio:1;border-radius:50%;background:#c8102e;color:#fff;display:grid;place-items:center;text-align:center;font:700 clamp(12px,2vw,28px)/1 "Archivo";transform:rotate(14deg)}
+.pst.b .ft{position:absolute;bottom:7%;left:8%;font:500 clamp(10px,1.3vw,17px) "Instrument Sans";background:#0f7a3c;color:#fff;padding:.4em .9em;border-radius:6px}
+.pst.a{background:var(--cream);color:var(--crust)}
+.pst.a .n{font:700 clamp(28px,5.6vw,80px)/1 "Archivo",sans-serif;letter-spacing:-.025em;max-width:11em}
+.pst.a .wm i{display:inline-block;width:.34em;height:.34em;border-radius:50%;background:var(--dot);margin-left:.06em}
+.pst.a .ft{position:absolute;bottom:8%;left:8%;font:500 clamp(11px,1.5vw,20px) "Instrument Sans",sans-serif}
+.pst.a .wm{position:absolute;top:8%;left:8%;font:500 clamp(11px,1.4vw,18px) "Instrument Sans",sans-serif}
+@media (min-width:641px){.ba{max-width:calc((100svh - 400px)*16/9)}}
+@media (max-width:640px){
+.ba.tall{aspect-ratio:4/5}
+.tri{grid-template-columns:minmax(0,1fr);grid-template-rows:1.3fr 1fr 1fr;gap:3%}
+.tri b{font-size:clamp(18px,6vw,26px)}.tri.b .t2 b{font-size:clamp(20px,7vw,28px)}.tri em{font-size:14px;margin-top:4%}.tri .lb{font-size:12px}
+.tri>div{padding:5% 7%;padding-top:10%}.tri{padding:5% 5% 16%}.pst{padding-bottom:20%}.pst.b .ft,.pst.a .ft{bottom:15%}
+.pl div{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+</style>
+</head><body>
+<div class="bar"><i></i></div>
+<div class="top"><a href="/lessons/">Lessons</a><span id="num">1 / 9</span></div>
+
+<section class="s"><div class="in">
+<h1 class="r">One line, everywhere</h1>
+<p class="sub r" style="--d:.15s">Lesson 2 of the Basata method. Ten minutes. Scroll, or use the arrow keys.</p>
+</div></section>
+
+<section class="s p"><div class="in">
+<div class="big r">4</div>
+<p class="sub r" style="--d:.15s">About how many things a mind can hold at once. Five slogans do not fit. One does.</p>
+<p class="src r" style="--d:.25s">Cowan, 2001, Behavioral and Brain Sciences</p>
+</div></section>
+
+<section class="s"><div class="in">
+<blockquote class="r">And We have certainly made the Qur'an easy for remembrance, so is there any who will remember?</blockquote>
+<p class="sub r" style="--d:.2s">The same verse comes back four times in one chapter. Easy, then again.</p>
+<p class="src r" style="--d:.3s">Qur'an 54:17, 22, 32 and 40, Sahih International</p>
+</div></section>
+
+<section class="s"><div class="in">
+<h2 class="r">Five places, five lines. Then one</h2>
+<div class="pl r" style="--d:.1s">
+<div style="--i:0"><small>Sign</small><p><span class="x">The best bread in town</span><span class="k">Fresh bread before 6&nbsp;am</span></p></div>
+<div style="--i:1"><small>Profile</small><p><span class="x">Taste the difference</span><span class="k">Fresh bread before 6&nbsp;am</span></p></div>
+<div style="--i:2"><small>Bag</small><p><span class="x">Baked with love</span><span class="k">Fresh bread before 6&nbsp;am</span></p></div>
+<div style="--i:3"><small>Website</small><p><span class="x">Quality since 2015</span><span class="k">Fresh bread before 6&nbsp;am</span></p></div>
+<div style="--i:4"><small>Receipt</small><p><span class="x">Thank you, come again</span><span class="k">Fresh bread before 6&nbsp;am</span></p></div>
+</div>
+</div></section>
+
+<section class="s p"><div class="in">
+<h2 class="r">Drag the line</h2>
+<div class="ba tall r" style="--d:.1s">
+<div class="b b-bg"><div class="tri b">
+<div class="t1"><span class="lb">Sign</span><b>ILAYS BAKERY</b><em>The best bread in town!</em></div>
+<div class="t2"><span class="lb">Profile</span><b>ilays_bakes</b><em>Taste the difference</em></div>
+<div class="t3"><span class="lb">Bag</span><b>ILAYS</b><em>Baked with love</em></div>
+</div></div>
+<div class="a a-bg"><div class="tri a">
+<div><span class="lb">Sign</span><b>Ilays<i></i></b><em>Fresh bread before 6&nbsp;am</em></div>
+<div><span class="lb">Profile</span><b>Ilays<i></i></b><em>Fresh bread before 6&nbsp;am</em></div>
+<div><span class="lb">Bag</span><b>Ilays<i></i></b><em>Fresh bread before 6&nbsp;am</em></div>
+</div></div>
+<input type="range" min="0" max="100" value="50" aria-label="Compare three places before and after: slide to reveal">
+<div class="h"></div><span class="tag l">Before</span><span class="tag rt">After</span>
+</div>
+<p class="hint">A made-up bakery. Three places, three voices, became one.</p>
+</div></section>
+
+<section class="s p"><div class="in">
+<h2 class="r">The offer changes. The line holds</h2>
+<div class="ba tall r" style="--d:.1s">
+<div class="b"><div class="pst b"><div class="bd">20%<br>off</div><div class="n">MEGA RAMADAN SALE!</div><div class="l">Best bakery in town. Quality guaranteed. Cakes, bread, sweets and more!</div><div class="ft">Call now 555 0144</div></div></div>
+<div class="a"><div class="pst a"><div class="wm">Ilays<i></i></div><div class="n">Fresh bread before 6&nbsp;am</div><div class="ft">In Ramadan, from 4&nbsp;am</div></div></div>
+<input type="range" min="0" max="100" value="50" aria-label="Compare the poster before and after: slide to reveal">
+<div class="h"></div><span class="tag l">Before</span><span class="tag rt">After</span>
+</div>
+<p class="hint">The campaign is one small line. The brand line stays the big one.</p>
+</div></section>
+
+<section class="s o"><div class="in">
+<div class="big r">Again</div>
+<p class="sub r" style="--d:.15s">People like a thing more simply because they have met it before. It only works if it is the same thing.</p>
+<p class="src r" style="--d:.25s">Zajonc, 1968, Journal of Personality and Social Psychology</p>
+</div></section>
+
+<section class="s"><div class="in">
+<h2 class="r">Your turn</h2>
+<ol class="steps r" style="--d:.1s"><li>Write down every slogan you use, and where</li><li>Keep the one that is true and only yours</li><li>Put it in every place. List the others as retired</li></ol>
+<a class="btn r" style="--d:.2s" href="/line/">Find yours in One line</a>
+</div></section>
+
+<section class="s p"><div class="in">
+<h2 class="r">The test</h2>
+<p class="sub r" style="--d:.1s">Put your sign, your profile and your last post side by side. If a stranger reads the same line on all three, you are done. If not, the odd one goes.</p>
+<p class="sub r" style="--d:.2s">Check your text in the <a href="/words/">Word cutter</a>, go deeper with <a href="https://github.com/basatastudio/basata/blob/main/kits/02-too-many-messages.md">the full kit and its sources</a>, or see <a href="/lessons/">all lessons</a>.</p>
+</div></section>
+
+<script src="/lessons/lesson.js"></script>
+</body></html>
