@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Small is the real size</title>
+<meta name="description" content="Lesson 4 of the Basata method: your logo lives at 16 pixels now, on tabs, profile pictures and stamps. Design for that size first. Before and after examples you can drag.">
+<meta property="og:title" content="Small is the real size"><meta property="og:description" content="Lesson 4 of the Basata method. Ten minutes, free, from Basata Studio.">
+<link rel="canonical" href="https://kit.basata.studio/lessons/small-is-the-real-size/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lessons/lesson.css">
+<style>
+:root{--crust:#7a4a1f;--flour:#f4ecdf;--rye:#3b2a1c;--kraft:#c9a77c;--kraft2:#b8915f;--teal:#1d4f4a;--sea:#e6efe9}
+/* the crest and the mark, drawn in CSS */
+.crest{--z:160px;width:var(--z);height:var(--z);border-radius:50%;background:radial-gradient(circle at 40% 35%,#c98b4e,var(--crust) 70%);border:calc(var(--z)*.02) solid var(--rye);box-shadow:inset 0 0 0 calc(var(--z)*.05) var(--flour),inset 0 0 0 calc(var(--z)*.065) var(--rye);display:grid;place-items:center;position:relative;flex:none}
+.crest::before{content:"";position:absolute;inset:22%;border-radius:50%;border:calc(var(--z)*.008) dashed var(--flour);opacity:.8}
+.crest span{font:500 calc(var(--z)*.07)/1.1 "Instrument Sans",sans-serif;color:var(--flour);text-align:center;letter-spacing:.04em;max-width:58%}
+.mark{--z:160px;width:var(--z);height:var(--z);border-radius:50%;background:var(--rye);display:grid;place-items:center;flex:none}
+.mark b{font:700 calc(var(--z)*.62)/1 "Archivo",sans-serif;color:var(--flour);transform:translateY(-3%)}
+/* shrink row */
+.shr{display:flex;align-items:flex-end;gap:clamp(14px,3vw,40px);margin-top:40px;flex-wrap:wrap}
+.shr>div{display:grid;gap:10px;justify-items:center}
+.shr small{font-size:14px;color:var(--onm)}
+.shr .crest,.shr .mark{transition:transform .9s var(--ease);transform-origin:bottom center}
+.js .s .shr .k{transform:scale(1.8)}.js .s.on .shr .k{transform:scale(1);transition-delay:calc(.4s + var(--i)*.18s)}
+.two{display:grid;grid-template-columns:auto 1fr;gap:12px 22px;align-items:center;margin-top:14px}
+/* slider 1: a stamp on a bread bag */
+.bag{position:absolute;inset:0;background:linear-gradient(100deg,var(--kraft),var(--kraft2) 60%,var(--kraft));display:grid;place-items:center}
+.bag::before{content:"";position:absolute;left:0;right:0;top:0;height:14%;background:repeating-linear-gradient(90deg,#0000 0 18px,#0000000f 18px 20px);border-bottom:1px solid #00000022}
+.bag .st{opacity:.82;mix-blend-mode:multiply;display:grid;justify-items:center;gap:6px}
+.bag .crest{--z:clamp(120px,16vw,200px);background:none;border-color:var(--rye);box-shadow:inset 0 0 0 calc(var(--z)*.05) #0000,inset 0 0 0 calc(var(--z)*.065) var(--rye);filter:blur(1.2px)}
+.bag .crest::before{border-color:var(--rye)}.bag .crest span{color:var(--rye);font-size:calc(var(--z)*.065)}
+.bag .mark{--z:clamp(120px,16vw,200px)}
+.bag p{margin:0;font:500 clamp(13px,1.5vw,18px) "Instrument Sans",sans-serif;color:var(--rye)}
+/* slider 2: shops you follow */
+.fl{position:absolute;inset:0;background:var(--paper);color:var(--ink);display:grid;align-content:center;gap:5%;padding:6% 8%}
+.fl h3{margin:0;font:500 clamp(15px,1.8vw,22px) "Instrument Sans",sans-serif;color:var(--mute)}
+.fl .rw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,44px)}
+.fl .rw>div{display:grid;justify-items:center;gap:8px;font-size:clamp(13px,1.3vw,16px);text-align:center}
+.av{--z:clamp(56px,6vw,84px);width:var(--z);height:var(--z);border-radius:50%;display:grid;place-items:center;overflow:hidden;font:700 calc(var(--z)*.5) "Archivo",sans-serif;color:#fff}
+.av.g1{background:var(--teal)}.av.g2{background:#8a3b2e}.av.g3{background:#3d4a6b}
+.av.w{background:var(--flour);border:1px solid var(--line)}
+.av.w i{font:500 calc(var(--z)*.11)/1.05 "Instrument Sans",sans-serif;color:var(--rye);font-style:normal;text-align:center;padding:0 8%}
+.fl .crest,.fl .mark{--z:clamp(56px,6vw,84px)}
+.fl .crest span{font-size:calc(var(--z)*.09)}
+@media (max-width:600px){.ba{aspect-ratio:4/5}.fl{gap:8%}.fl .rw{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
+</style>
+</head><body>
+<div class="bar"><i></i></div>
+<div class="top"><a href="/lessons/">Lessons</a><span id="num">1 / 9</span></div>
+
+<section class="s"><div class="in">
+<h1 class="r">Small is the real size</h1>
+<p class="sub r" style="--d:.15s">Lesson 4 of the Basata method. Ten minutes. Scroll, or use the arrow keys.</p>
+</div></section>
+
+<section class="s p"><div class="in">
+<div class="big r">16 px</div>
+<p class="sub r" style="--d:.15s">The size of a browser tab icon. Your logo lives here, on profile pictures and on stamps, far more often than on a big sign.</p>
+</div></section>
+
+<section class="s"><div class="in">
+<blockquote class="r">Perfection is reached not when there is nothing left to add, but when there is nothing left to take away.</blockquote>
+<p class="src r" style="--d:.3s">Antoine de Saint-Exupéry, Wind, Sand and Stars, 1939</p>
+</div></section>
+
+<section class="s"><div class="in">
+<h2 class="r">Shrink it and watch</h2>
+<div class="r" style="--d:.1s">
+<div class="shr" aria-label="The same detailed crest at 160, 80, 40 and 16 pixels: the words and lines disappear">
+<div><div class="crest k" style="--z:160px;--i:0"><span>Daryeel bakery since 2015</span></div><small>160</small></div>
+<div><div class="crest k" style="--z:80px;--i:1"><span>Daryeel bakery since 2015</span></div><small>80</small></div>
+<div><div class="crest k" style="--z:40px;--i:2"><span>Daryeel bakery since 2015</span></div><small>40</small></div>
+<div><div class="crest k" style="--z:16px;--i:3"><span>Daryeel bakery since 2015</span></div><small>16</small></div>
+</div>
+<div class="shr" aria-label="A simple mark with one letter at the same sizes: it still reads at 16 pixels">
+<div><div class="mark k" style="--z:160px;--i:4"><b>D</b></div></div>
+<div><div class="mark k" style="--z:80px;--i:5"><b>D</b></div></div>
+<div><div class="mark k" style="--z:40px;--i:6"><b>D</b></div></div>
+<div><div class="mark k" style="--z:16px;--i:7"><b>D</b></div></div>
+</div>
+</div>
+<p class="sub r" style="--d:.2s">The detail goes first. Then the words. Then the shape.</p>
+</div></section>
+
+<section class="s p"><div class="in">
+<h2 class="r">On the bag, in one colour</h2>
+<div class="ba r" style="--d:.1s">
+<div class="b"><div class="bag"><div class="st"><div class="crest"><span>Daryeel bakery since 2015</span></div></div></div></div>
+<div class="a"><div class="bag"><div class="st"><div class="mark"><b>D</b></div><p>Daryeel bakery</p></div></div></div>
+<input type="range" min="0" max="100" value="50" aria-label="Compare the stamp before and after: slide to reveal">
+<div class="h"></div><span class="tag l">Before</span><span class="tag rt">After</span>
+</div>
+<p class="hint">A made-up bakery. A cheap stamp smudges fine lines. A bold mark survives the ink.</p>
+</div></section>
+
+<section class="s p"><div class="in">
+<h2 class="r">Next to everyone else</h2>
+<div class="ba r" style="--d:.1s">
+<div class="b"><div class="fl"><h3>Shops you follow</h3><div class="rw"><div><div class="crest"><span>Daryeel bakery since 2015</span></div>Daryeel</div><div><div class="av g1">N</div>Nuura Homes</div><div><div class="av g2">S</div>Saafi Pharmacy</div><div><div class="av g3">H</div>Hiil Tailors</div></div></div></div>
+<div class="a"><div class="fl"><h3>Shops you follow</h3><div class="rw"><div><div class="mark"><b>D</b></div>Daryeel</div><div><div class="av g1">N</div>Nuura Homes</div><div><div class="av g2">S</div>Saafi Pharmacy</div><div><div class="av g3">H</div>Hiil Tailors</div></div></div></div>
+<input type="range" min="0" max="100" value="50" aria-label="Compare the profile picture before and after: slide to reveal">
+<div class="h"></div><span class="tag l">Before</span><span class="tag rt">After</span>
+</div>
+<p class="hint">Keep the full logo for big spaces. Make a small one for everything else.</p>
+</div></section>
+
+<section class="s o"><div class="in">
+<h2 class="r">Simple marks are known faster</h2>
+<p class="sub r" style="--d:.15s">A study of 195 logos found that simple, natural, balanced designs were recognised and liked more. Detail does not help people remember you.</p>
+<p class="src r" style="--d:.25s">Henderson and Cote, 1998, Journal of Marketing</p>
+</div></section>
+
+<section class="s"><div class="in">
+<h2 class="r">Your turn</h2>
+<ol class="steps r" style="--d:.1s"><li>Shrink your logo to 16 pixels wide</li><li>Show it in one colour, black on white</li><li>If it blurs, ask a designer for a small version: the symbol alone, or one letter</li></ol>
+<a class="btn r" style="--d:.2s" href="https://basata.studio/simplicity/logo-test/">Run the 16-pixel logo test</a>
+</div></section>
+
+<section class="s p"><div class="in">
+<h2 class="r">The test</h2>
+<p class="sub r" style="--d:.1s">Look at your logo in a browser tab, from arm's length. If you can still tell it is yours, you are done.</p>
+<p class="sub r" style="--d:.2s">Go deeper with <a href="https://github.com/basatastudio/basata/blob/main/kits/04-logo-fails-small.md">the full kit and its sources</a>, or see <a href="/lessons/">all lessons</a>.</p>
+</div></section>
+
+<script src="/lessons/lesson.js"></script>
+</body></html>
