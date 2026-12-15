@@ -2,9 +2,11 @@
 
 **You notice:** People misspell it, mispronounce it, or ask what it means.
 
+**Fastest:** type it into the [Name tester](https://kit.basata.studio/name/) to see how strangers will say, spell and type it, then run the three-person check below.
+
 | Step of the method | Time | You leave with | Tool |
 |---|---|---|---|
-| Decide | 10 minutes to check, a few days to decide | A name strangers spell and understand, or a line that rescues it | Name tester (coming) |
+| Decide | 10 minutes to check, a few days to decide | A name strangers spell and understand, or a line that rescues it | [Name tester](https://kit.basata.studio/name/) |
 
 ## Check it (2 minutes)
 
