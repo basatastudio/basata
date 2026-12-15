@@ -1,0 +1,165 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Name tester</title>
+<meta name="description" content="Type your business name. See how people might misspell it, how it sounds in the languages you sell in, and whether it needs a new name or just a few words next to it. Free, from Basata Studio.">
+<meta property="og:title" content="Name tester"><meta property="og:description" content="Can strangers say it, spell it and find it? Free, from Basata Studio.">
+<link rel="canonical" href="https://kit.basata.studio/name/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/kit.css">
+<style>
+.lg{display:flex;flex-wrap:wrap;gap:8px}
+.lg button{min-height:40px;padding:0 14px}
+.meter{display:flex;gap:6px;margin-top:2px}
+.meter i{flex:1;height:6px;border-radius:3px;background:currentColor;opacity:.18;transform-origin:left;transition:opacity .4s}
+.meter i.on{opacity:1}
+.sf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.sf .c{align-content:start;gap:10px}
+.sf .k{font-size:14px;color:var(--mute)}
+.sgn{background:#121211;color:#f3f1eb;border-radius:10px;min-height:96px;display:grid;place-items:center;padding:12px;text-align:center;overflow:hidden}
+.sgn b{font:700 clamp(20px,3vw,28px)/1.05 "Archivo",sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere;min-width:0}
+.sgn small{display:block;font-size:13px;color:#a7a29a;margin-top:6px}
+.sch{border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-size:15px;background:var(--bg);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sch::after{content:"";display:inline-block;width:1px;height:1.1em;background:var(--ink);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.vr{display:flex;flex-wrap:wrap;gap:6px}
+.vr span{font-size:14px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);opacity:0;transform:translateY(6px);animation:in .45s cubic-bezier(.23,1,.32,1) forwards}
+@keyframes in{to{opacity:1;transform:none}}
+.hdl{font:500 17px/1.4 "Instrument Sans",sans-serif;overflow-wrap:anywhere}
+.hdl span{display:block;color:var(--mute);font-size:15px}
+@media (max-width:640px){.sf{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.vr span{animation:none;opacity:1;transform:none}.sch::after{animation:none}}
+</style>
+</head><body><main>
+<header class="hd"><nav><a href="/">The Basata toolkit</a><span>Decide</span></nav><h1>Name tester</h1>
+<p class="dek">Can a stranger say it, spell it and find it? Type your name and see.</p></header>
+
+<div class="stack">
+<label class="c">Your business name<small>As it is written on your sign</small><input type="text" id="nm" placeholder="Nuura Homes" autocomplete="off"></label>
+<label class="c">What do you do, in two or three words?<small>This can rescue a hard name: the name, then these words</small><input type="text" id="ds" placeholder="homes for young families" autocomplete="off"></label>
+<div class="c"><h3>Languages your customers speak</h3><div class="lg" id="lg"></div></div>
+<div class="row"><button type="button" class="ghost" id="ex">Try an example</button></div>
+</div>
+
+<section class="out" aria-live="polite" style="margin-top:20px">
+<div class="mute" id="vk">Your name</div>
+<div class="big" id="verdict">Type your name</div>
+<div class="meter" id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="mute" id="vsub"></div>
+</section>
+
+<div class="sf" id="sf" hidden>
+<div class="c"><div class="k">On a sign</div><div class="sgn"><div><b id="s1"></b><small id="s1d"></small></div></div></div>
+<div class="c"><div class="k">Heard, then typed</div><div class="sch" id="s2"></div><div class="vr" id="vr"></div></div>
+<div class="c"><div class="k">Online</div><div class="hdl" id="s3"></div></div>
+</div>
+
+<div class="c" style="margin-top:14px" aria-live="polite"><h3>Checks</h3><div id="flags" class="stack"><div class="hint">The checks appear as you type</div></div></div>
+
+<h2>Test it on three people</h2>
+<p>Say the name once to three people who do not know you. Ask them to write it down and guess what you sell. Spelled right and guessed right: keep it. Either wrong: add the words above to every sign. Both wrong: think about a new name.</p>
+
+<h2>Or hand it to your AI</h2>
+<div class="prompt" id="ai"></div>
+<div class="row" style="margin-top:10px"><button type="button" class="ghost" id="cpai">Copy the prompt</button></div>
+
+<footer><span>Next: <a href="/line/">write the line that goes with it</a>, read the <a href="https://github.com/basatastudio/basata/blob/main/kits/03-weak-name.md">weak name kit</a>, or <a href="/score/">score again</a></span></footer>
+</main>
+<script src="/assets/kit.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+/* Sounds a language does not have, and what people often say instead */
+const LANG = {
+  en: { n: 'English' },
+  so: { n: 'Somali', miss: { p: 'b', v: 'f', z: 's' } },
+  ar: { n: 'Arabic', miss: { p: 'b', v: 'f' } },
+  fr: { n: 'French', miss: { h: 'silent' } },
+  sw: { n: 'Swahili' }
+};
+const EX = [
+  { nm: 'Phyxxa Global Solutions', ds: 'phone repair', lg: ['en', 'so'] },
+  { nm: 'Nuura Homes', ds: 'homes for young families', lg: ['en', 'so'] },
+  { nm: 'Qaxwo Dheer', ds: 'coffee to take away', lg: ['en', 'so', 'ar'] },
+  { nm: 'Vip-Zone 24', ds: 'event hall', lg: ['so', 'ar'] }
+];
+const GENERIC = ['global', 'international', 'group', 'general', 'trading', 'services', 'service', 'company', 'enterprise', 'enterprises', 'holdings', 'solutions', 'solution', 'world', 'star', 'best', 'top', 'royal', 'golden', 'vip'];
+let langs = ['en'], exi = 0;
+$('lg').innerHTML = Object.keys(LANG).map(k => '<button type="button" class="ghost" data-l="' + k + '" aria-pressed="false">' + LANG[k].n + '</button>').join('');
+function paintLangs() { $('lg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', langs.includes(b.dataset.l))); }
+$('lg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const l = b.dataset.l; langs = langs.includes(l) ? langs.filter(x => x !== l) : langs.concat(l); paintLangs(); build(); });
+
+function beats(w) { w = w.toLowerCase().replace(/[^a-z]/g, ''); if (!w) return 0; if (w.length > 3) w = w.replace(/e$/, ''); return Math.max(1, (w.match(/[aeiouy]+/g) || []).length); }
+/* Ways a listener might type what they heard */
+function variants(name) {
+  const s = name.toLowerCase().replace(/\s+/g, ' ').trim(), out = new Set();
+  const rules = [[/ph/g, 'f'], [/f/g, 'ph'], [/ck/g, 'k'], [/k/g, 'c'], [/c(?=[aou])/g, 'k'], [/q/g, 'k'], [/x/g, 'ks'], [/z/g, 's'], [/y/g, 'i'], [/([a-z])\1/g, '$1'], [/oo/g, 'u'], [/u(?!u)/g, 'oo'], [/ee/g, 'i'], [/ai/g, 'ay'], [/ei/g, 'ie'], [/ie/g, 'ei'], [/dh/g, 'd'], [/kh/g, 'h'], [/-/g, ' '], [/\b(\d+)\b/g, m => ({ '1': 'one', '2': 'two', '4': 'four', '24': 'twenty four', '7': 'seven' }[m] || m)], [/aa/g, 'a'], [/ii/g, 'i']];
+  rules.forEach(([a, b]) => { const v = s.replace(a, b); if (v !== s) out.add(v); });
+  return [...out].slice(0, 8);
+}
+function build() {
+  const raw = $('nm').value.trim().replace(/\s+/g, ' '), ds = $('ds').value.trim().replace(/\s+/g, ' ').replace(/[.!]+$/, '');
+  const f = [], add = (cls, icon, txt) => f.push('<div class="flag"><span class="' + cls + '">' + icon + '</span><span>' + txt + '</span></div>');
+  let score = 100;
+  if (!raw) {
+    $('verdict').textContent = 'Type your name'; $('vsub').textContent = ''; $('vk').textContent = 'Your name'; $('sf').hidden = true;
+    $('meter').querySelectorAll('i').forEach(i => i.classList.remove('on'));
+    $('flags').innerHTML = '<div class="hint">The checks appear as you type</div>';
+    $('ai').textContent = ask('[your name]', ds); Kit.set({ nameParts: { nm: '', ds: ds, lg: langs } }); return;
+  }
+  const words = Kit.words(raw), low = raw.toLowerCase(), letters = low.replace(/[^\p{L}]/gu, '').length;
+  const b = words.reduce((n, w) => n + beats(w), 0);
+  if (b <= 4) add('ok', '✓', b + ' beats when said out loud. Easy to repeat');
+  else if (b <= 6) { score -= 10; add('warn', '!', b + ' beats. People will shorten it. Decide the short form yourself'); }
+  else { score -= 22; add('bad', '✕', b + ' beats. Too long to say. People will shorten it their own way'); }
+  const vs = variants(raw);
+  if (vs.length <= 1) add('ok', '✓', 'Spelled the way it sounds. Few wrong ways to type it');
+  else if (vs.length <= 3) { score -= 8; add('warn', '!', vs.length + ' other ways to type it after hearing it. Fix one spelling and use it everywhere'); }
+  else { score -= 20; add('bad', '✕', vs.length + ' other ways to type it after hearing it. Word of mouth stops at the search box'); }
+  if (/\d/.test(raw)) { score -= 12; add('bad', '✕', 'A number. Said out loud, nobody knows if it is the digit or the word'); }
+  if (/[-_&+.@]/.test(raw)) { score -= 8; add('warn', '!', 'A symbol inside the name. It vanishes when said and breaks web addresses'); }
+  if (/[A-Z]{2,}/.test(raw) && raw !== raw.toUpperCase()) { score -= 4; add('warn', '!', 'Capitals in the middle. They do not survive being said out loud'); }
+  const gen = words.filter(w => GENERIC.includes(w.toLowerCase()));
+  if (gen.length) { score -= 14; add('bad', '✕', 'Words every business uses: <b>' + gen.map(Kit.esc).join(', ') + '</b>. They are hard to own and hard to search. Cut them'); }
+  const bz = Object.keys(Kit.findBuzz(raw)).filter(w => !GENERIC.includes(w));
+  if (bz.length) { score -= 10; add('bad', '✕', 'Empty words: <b>' + bz.map(Kit.esc).join(', ') + '</b>. ' + Kit.esc(Kit.buzz[bz[0]].charAt(0).toUpperCase() + Kit.buzz[bz[0]].slice(1))); }
+  langs.forEach(l => { const m = LANG[l].miss; if (!m) return;
+    const hit = Object.keys(m).filter(ch => low.includes(ch) && !(l === 'fr' && !/^h|\sh/.test(low)));
+    if (!hit.length) return; score -= 8;
+    add('warn', '!', l === 'fr' ? 'French speakers often drop the h at the start. Check it still sounds like you' : LANG[l].n + ' has no ' + hit.map(h => '<b>' + h + '</b>').join(' or ') + ' sound. Many will say ' + hit.map(h => '<b>' + m[h] + '</b>').join(' or ') + ' instead. Say it that way and see if you still like it'); });
+  if (langs.includes('en') && !langs.includes('so') && /c(?![aeiouhk])|x(?![aeiou]\b)|dh/.test(low)) { score -= 6; add('warn', '!', 'Somali spellings like c, x and dh are read as k, ks and d by English readers'); }
+  if (langs.includes('en') && langs.includes('so') && /(^|\s)[cx]|[aeiou][cx][aeiou]|dh/.test(low)) { score -= 6; add('warn', '!', 'English readers will say the Somali c, x or dh differently from Somali readers. Choose which way it is said, and say it that way in every ad'); }
+  const dw = Kit.words(ds.toLowerCase()).filter(w => w.length > 3);
+  const hints = dw.some(w => low.includes(w.slice(0, 4)));
+  if (!ds) add('warn', '!', 'Add what you do. Two or three plain words next to a name can rescue it');
+  else if (hints) add('ok', '✓', 'The name already hints at what you sell. Hints help people remember');
+  else add('warn', '!', 'The name does not say what you sell. Put <b>' + Kit.esc(ds) + '</b> next to it on every sign');
+  if (letters > 18) { score -= 8; add('warn', '!', letters + ' letters. Long for a web address or a handle'); }
+  score = Math.max(0, Math.min(100, score));
+  const lvl = score >= 80 ? 5 : score >= 65 ? 4 : score >= 50 ? 3 : score >= 35 ? 2 : 1;
+  $('vk').textContent = raw;
+  $('verdict').textContent = score >= 80 ? 'A strong name. Keep it' : score >= 50 ? 'Rescue it. Do not rename yet' : 'Rescue it first. If it still fails, rename';
+  $('vsub').textContent = score >= 80 ? (ds ? 'On signs: ' + raw + ', ' + ds : 'Say it to three strangers to be sure') : 'Try this on every sign: ' + raw + (ds ? ', ' + ds : ', then what you do');
+  $('meter').querySelectorAll('i').forEach((i, n) => { i.classList.toggle('on', n < lvl); i.style.transitionDelay = (n * 60) + 'ms'; });
+  $('sf').hidden = false;
+  $('s1').textContent = raw; $('s1d').textContent = ds;
+  $('s2').textContent = low;
+  $('vr').innerHTML = vs.length ? vs.map((v, n) => '<span style="animation-delay:' + (n * 70) + 'ms">' + Kit.esc(v) + '</span>').join('') : '<span>Only one way. Good</span>';
+  const h = low.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+  $('s3').innerHTML = '@' + Kit.esc(h) + '<span>' + Kit.esc(h) + '.com, ' + h.length + ' letters. Check both are free before you print anything</span>';
+  $('flags').innerHTML = f.join('');
+  $('ai').textContent = ask(raw, ds);
+  Kit.set({ name: raw, nameParts: { nm: $('nm').value, ds: ds, lg: langs } });
+}
+function ask(n, ds) {
+  return 'Our business name is "' + n + '". We do ' + (ds || '[what you do]') + '. Our customers speak ' + langs.map(l => LANG[l].n).join(', ') + '.\nIn plain words: can strangers say it, spell it after hearing it once, and guess what we sell? Can it be rescued with a fixed spelling or a few words next to it, or does it need a new name? If new, give me one name, check it is easy in every language above, and defend it in three lines.';
+}
+['nm', 'ds'].forEach(id => $(id).addEventListener('input', build));
+$('ex').onclick = () => { const e = EX[exi++ % EX.length]; $('nm').value = e.nm; $('ds').value = e.ds; langs = e.lg.slice(); paintLangs(); build(); };
+$('cpai').onclick = () => Kit.copy($('ai').textContent, $('cpai'));
+const saved = Kit.get().nameParts;
+if (saved && typeof saved === 'object') {
+  if (typeof saved.nm === 'string') $('nm').value = saved.nm;
+  if (typeof saved.ds === 'string') $('ds').value = saved.ds;
+  if (Array.isArray(saved.lg)) langs = saved.lg.filter(l => LANG[l]);
+  if (!langs.length) langs = ['en'];
+}
+paintLangs(); build();
+</script></body></html>
