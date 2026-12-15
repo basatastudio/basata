@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Customer picker</title>
+<meta name="description" content="List the kinds of people who buy from you, tap four quick scores, and see the one customer your brand should speak to first. Free, from Basata Studio.">
+<meta property="og:title" content="Customer picker"><meta property="og:description" content="Everyone is not a customer. Find the one who is. Free, from Basata Studio.">
+<link rel="canonical" href="https://kit.basata.studio/customer/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/kit.css">
+<style>
+.cu{display:grid;gap:10px}
+.cu .c{gap:10px}
+.cu .top{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px}
+.cu .top button{padding:0;background:transparent;color:var(--mute);border-color:var(--line);font-size:20px}
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.q span{color:var(--mute)}
+.seg{display:flex;gap:4px}
+.seg button{min-height:40px;min-width:44px;padding:0 10px;background:transparent;color:var(--ink);border-color:var(--line);font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rank{display:grid;gap:10px;margin-top:6px}
+.rk{display:grid;grid-template-columns:minmax(0,1fr) 2.2em;gap:4px 12px;align-items:center;transition:opacity .4s}
+.rk b{font:500 16px/1.3 "Instrument Sans",sans-serif;overflow-wrap:anywhere}
+.rk em{font-style:normal;text-align:right;opacity:.7;font-size:15px}
+.rk .bar{grid-column:1/-1;height:10px;border-radius:5px;background:#ffffff1f;overflow:hidden}
+.rk .bar i{display:block;height:100%;border-radius:5px;background:var(--bg);transform-origin:left;transform:scaleX(var(--w,0));transition:transform .7s cubic-bezier(.23,1,.32,1)}
+.rk.win .bar i{background:#ff7200}
+.rk.rest{opacity:.55}
+@media (prefers-reduced-motion:reduce){.rk .bar i{transition:none}}
+</style>
+</head><body><main>
+<header class="hd"><nav><a href="/">The Basata toolkit</a><span>Decide</span></nav><h1>Customer picker</h1>
+<p class="dek">Everyone is not a customer. List who buys from you, tap four scores, and see the one to speak to first.</p></header>
+
+<div class="cu" id="cu"></div>
+<div class="row" style="margin-top:10px"><button type="button" class="ghost" id="add">Add a kind of customer</button><button type="button" class="ghost" id="ex">Try an example</button></div>
+
+<section class="out" aria-live="polite" style="margin-top:20px">
+<div class="mute">Speak to first</div>
+<div class="big" id="win">Add two kinds of customer</div>
+<div class="mute" id="wsub"></div>
+<div class="rank" id="rank"></div>
+<div class="row"><a class="btn" id="use" href="/line/" style="background:var(--bg);color:var(--ink);border-color:var(--bg)">Use it in One line</a></div>
+</section>
+
+<div class="c" style="margin-top:14px" aria-live="polite"><h3>Checks</h3><div id="flags" class="stack"><div class="hint">The checks appear as you score</div></div></div>
+
+<h2>Why one</h2>
+<p>You still serve everyone who walks in. You speak to one. A sign, a post or a line written for one kind of person is read by them as if it were written for them, and the others still understand it.</p>
+
+<h2>Test it</h2>
+<p>Picture one real person of this kind. Read your homepage as them. If they would say "this is for me" in the first line, you are done.</p>
+
+<h2>Or hand it to your AI</h2>
+<div class="prompt" id="ai"></div>
+<div class="row" style="margin-top:10px"><button type="button" class="ghost" id="cpai">Copy the prompt</button></div>
+
+<footer><span>Next: <a href="/line/">write the line for them</a>, or read the <a href="https://github.com/basatastudio/basata/blob/main/kits/01-nobody-gets-what-we-do.md">nobody gets what we do kit</a></span></footer>
+</main>
+<script src="/assets/kit.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const QS = [['often', 'Buys often'], ['spend', 'Spends a lot'], ['reach', 'Easy to reach'], ['love', 'You like serving them']];
+const LV = ['Low', 'Mid', 'High'];
+let C = [];
+const blank = () => ({ who: '', often: 2, spend: 2, reach: 2, love: 2 });
+const score = c => QS.reduce((s, [k]) => s + c[k], 0);
+
+function drawList() {
+  $('cu').innerHTML = '';
+  C.forEach((c, i) => {
+    const d = document.createElement('div'); d.className = 'c';
+    d.innerHTML = '<div class="top"><input type="text" aria-label="Kind of customer ' + (i + 1) + '" placeholder="' + (i ? 'Another kind of customer' : 'Young families renting a flat') + '" autocomplete="off"><button type="button" aria-label="Remove customer ' + (i + 1) + '">×</button></div>' +
+      QS.map(([k, t]) => '<div class="q"><span>' + t + '</span><div class="seg" data-k="' + k + '">' + LV.map((l, j) => '<button type="button" aria-pressed="' + (c[k] === j + 1) + '" aria-label="' + t + ': ' + l + '">' + l + '</button>').join('') + '</div></div>').join('');
+    const inp = d.querySelector('input'); inp.value = c.who;
+    inp.oninput = () => { c.who = inp.value; draw(); };
+    d.querySelector('.top button').onclick = () => { C.splice(i, 1); if (!C.length) C.push(blank()); drawList(); draw(); };
+    d.querySelectorAll('.seg').forEach(sg => sg.querySelectorAll('button').forEach((b, j) => b.onclick = () => { c[sg.dataset.k] = j + 1; sg.querySelectorAll('button').forEach((x, m) => x.setAttribute('aria-pressed', m === j)); draw(); }));
+    $('cu').appendChild(d);
+  });
+}
+
+function draw() {
+  Kit.set({ customers: C });
+  const L = C.filter(c => c.who.trim()).map(c => ({ who: c.who.trim().replace(/\s+/g, ' '), s: score(c), c: c }));
+  const f = [], add = (cls, icon, txt) => f.push('<div class="flag"><span class="' + cls + '">' + icon + '</span><span>' + txt + '</span></div>');
+  const sorted = [...L].sort((a, b) => b.s - a.s);
+  const w = sorted[0];
+  $('rank').innerHTML = sorted.map((x, i) => '<div class="rk ' + (i ? 'rest' : 'win') + '"><b>' + Kit.esc(x.who) + '</b><em>' + x.s + '</em><div class="bar"><i style="--w:0"></i></div></div>').join('');
+  requestAnimationFrame(() => requestAnimationFrame(() => $('rank').querySelectorAll('.bar i').forEach((el, i) => el.style.setProperty('--w', (sorted[i].s / 12).toFixed(3)))));
+  if (L.length < 2) { $('win').textContent = w ? w.who : 'Add two kinds of customer'; $('wsub').textContent = w ? 'Add one more kind to compare' : ''; }
+  else { $('win').textContent = w.who; $('wsub').textContent = w.s + ' out of 12. Serve the rest. Speak to this one'; }
+  if (L.length >= 2) {
+    if (sorted[0].s - sorted[1].s <= 1) add('warn', '!', 'Close call with <b>' + Kit.esc(sorted[1].who) + '</b>. Ask: who would miss you most if you closed tomorrow?');
+    else add('ok', '✓', 'A clear first customer');
+  }
+  if (w && /\b(everyone|everybody|anyone|all|people|customers|clients|public)\b/i.test(w.who) && Kit.words(w.who).length < 3) add('bad', '✕', '"' + Kit.esc(w.who) + '" is not one kind of person. Say where they are or what they need');
+  else if (w && Kit.words(w.who).length < 2) add('warn', '!', 'Add one detail to <b>' + Kit.esc(w.who) + '</b>: where they are, or what they need');
+  else if (w) add('ok', '✓', 'A customer you can picture');
+  if (L.length > 5) add('warn', '!', L.length + ' kinds. Most small businesses earn most from one or two');
+  if (w && w.c.love === 1) add('warn', '!', 'You do not like serving them. A brand built for people you avoid will not last');
+  if (w && w.c.reach === 1) add('warn', '!', 'Hard to reach. Pick them only if you know where they gather');
+  $('flags').innerHTML = f.join('') || '<div class="hint">The checks appear as you score</div>';
+  $('ai').textContent = 'These are the kinds of customers my business has, with a score out of 12 (buys often, spends a lot, easy to reach, I like serving them):\n' + (sorted.map(x => '- ' + x.who + ': ' + x.s).join('\n') || '- [kind of customer]: [score]') + '\nWhich one should my brand speak to first? Answer in two lines. Then describe that one person in one sentence a stranger could picture, and tell me where they are most likely to see my name.';
+}
+$('use').onclick = () => { const L = C.filter(c => c.who.trim()).sort((a, b) => score(b) - score(a)); if (L[0]) { const lp = Kit.get().lineParts || {}; Kit.set({ lineParts: Object.assign({}, lp, { who: L[0].who.trim().replace(/^for\s+/i, '') }) }); } };
+$('add').onclick = () => { C.push(blank()); drawList(); draw(); const ins = $('cu').querySelectorAll('input'); ins[ins.length - 1].focus(); };
+$('ex').onclick = () => {
+  C = [{ who: 'Young families renting a flat', often: 2, spend: 3, reach: 3, love: 3 }, { who: 'Families abroad buying for parents', often: 1, spend: 3, reach: 2, love: 2 }, { who: 'Investors buying to rent out', often: 2, spend: 3, reach: 1, love: 1 }, { who: 'Everyone', often: 1, spend: 1, reach: 1, love: 2 }];
+  drawList(); draw();
+};
+$('cpai').onclick = () => Kit.copy($('ai').textContent, $('cpai'));
+const saved = Kit.get().customers;
+if (Array.isArray(saved) && saved.length) C = saved.filter(c => c && typeof c.who === 'string').map(c => { const o = blank(); o.who = c.who; QS.forEach(([k]) => { const v = +c[k]; o[k] = v >= 1 && v <= 3 ? v : 2; }); return o; });
+if (!C.length) C = [blank(), blank()];
+drawList(); draw();
+</script></body></html>
