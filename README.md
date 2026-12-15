@@ -14,11 +14,12 @@ Score your brand, find what is wrong, fix it. By hand, or with your AI.
 |---|---|---|
 | 1 | [The Basata score](https://kit.basata.studio/score/) | Your brand out of 100 in about 20 minutes, and what to fix first |
 | 2 | [One line](https://kit.basata.studio/line/) | Three questions, and the sentence that says what you do |
-| 3 | [Colour check](https://kit.basata.studio/colours/) | How many colours you really use, which pairs people can read, what colour-blind customers see |
-| 4 | [Word cutter](https://kit.basata.studio/words/) | Your bio or homepage with the empty words marked, and how much to cut |
-| 5 | [Brand sheet](https://kit.basata.studio/sheet/) | Your whole brand on one page, to print or save as PDF |
-| 6 | [Fix-it kits](kits/README.md) | The fix for each of the eight most common brand problems |
-| 7 | [Basata it](skill/basata-it/SKILL.md) | The whole toolkit inside your AI, in one step |
+| 3 | [Name tester](https://kit.basata.studio/name/) | How strangers will say, spell and type your name, and whether to rescue it or rename |
+| 4 | [Colour check](https://kit.basata.studio/colours/) | How many colours you really use, which pairs people can read, what colour-blind customers see |
+| 5 | [Word cutter](https://kit.basata.studio/words/) | Your bio or homepage with the empty words marked, and how much to cut |
+| 6 | [Brand sheet](https://kit.basata.studio/sheet/) | Your whole brand on one page, to print or save as PDF |
+| 7 | [Fix-it kits](kits/README.md) | The fix for each of the eight most common brand problems |
+| 8 | [Basata it](skill/basata-it/SKILL.md) | The whole toolkit inside your AI, in one step |
 
 Every tool runs in your browser. Nothing you type leaves your device.
 
@@ -76,6 +77,7 @@ Then say: *Basata it.* Give it your website, your brief or your design.
 ```
 score/       The Basata score: ten checks, a score out of 100
 line/        One line: the sentence that says what you do
+name/        Name tester: say it, spell it, find it
 colours/     Colour check: count, contrast, colour-blind view
 words/       Word cutter: empty words and what to cut
 sheet/       Brand sheet: your brand on one page
