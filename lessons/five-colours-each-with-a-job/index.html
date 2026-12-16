@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five colours, each with a job</title>
+<meta name="description" content="Lesson 5 of the Basata method: colour is a system, not a mood. Keep five colours and give each one a job. Before and after examples you can drag.">
+<meta property="og:title" content="Five colours, each with a job"><meta property="og:description" content="Lesson 5 of the Basata method. Ten minutes, free, from Basata Studio.">
+<link rel="canonical" href="https://kit.basata.studio/lessons/five-colours-each-with-a-job/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lessons/lesson.css">
+<style>
+:root{--cream:#f7f1e3;--leaf:#2f5d3a;--leaf2:#8fb39a;--mango:#f29e1f;--soot:#1f1d1a;
+--r1:#d7263d;--r2:#1b998b;--r3:#7b2cbf;--r4:#2e86de;--r5:#f46036;--r6:#ffd23f;--r7:#e84393;--r8:#00b894;
+--navy:#16324f;--mist:#e9eef3;--coral:#ff6b57}
+/* the five jobs */
+.jobs{display:flex;height:clamp(90px,14vw,150px);border-radius:16px;overflow:hidden;margin-top:40px;transform-origin:left}
+.jobs i{display:block}
+.js .s .jobs{transform:scaleX(0);transition:transform 1.4s var(--ease) .3s}.js .s.on .jobs{transform:none}
+.jl{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;font-size:clamp(15px,1.4vw,17px);color:var(--onm)}
+.jl span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.jl span::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--c);box-shadow:inset 0 0 0 1px #fff3}
+/* slider 1: a juice bar menu */
+.mn{position:absolute;inset:0;display:grid;align-content:center;gap:4%;padding:6% 9%}
+.mn h3{margin:0;font:700 clamp(26px,4.4vw,60px)/1 "Archivo",sans-serif;letter-spacing:-.02em}
+.mn ul{list-style:none;margin:0;padding:0;display:grid;gap:clamp(6px,1.2vw,14px)}
+.mn li{display:flex;justify-content:space-between;gap:16px;font:500 clamp(14px,1.8vw,24px) "Instrument Sans",sans-serif;padding-bottom:clamp(4px,.8vw,10px)}
+.mn .go{justify-self:start;border-radius:999px;padding:.55em 1.2em;font:500 clamp(13px,1.5vw,20px) "Instrument Sans",sans-serif}
+.mn.bf{background:var(--r6);color:var(--r3)}
+.mn.bf h3{color:var(--r1);text-shadow:3px 3px 0 var(--r4)}
+.mn.bf li{border-bottom:3px dotted var(--r7)}
+.mn.bf li:nth-child(1){color:var(--r2)}.mn.bf li:nth-child(2){color:var(--r5)}.mn.bf li:nth-child(3){color:var(--r4)}.mn.bf li:nth-child(4){color:var(--r8)}
+.mn.bf .go{background:var(--r7);color:var(--r6);border:3px solid var(--r2)}
+.mn.af{background:var(--cream);color:var(--soot)}
+.mn.af h3{color:var(--leaf)}
+.mn.af li{border-bottom:1px solid var(--leaf2)}
+.mn.af .go{background:var(--mango);color:var(--soot)}
+/* slider 2: three posts in a row */
+.ps{position:absolute;inset:0;background:var(--paper);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,24px);align-content:center;padding:6%}
+.po{aspect-ratio:1;border-radius:12px;display:grid;align-content:space-between;padding:10%;min-width:0;overflow:hidden}
+.po b{font:700 clamp(15px,2.6vw,36px)/1.02 "Archivo",sans-serif;letter-spacing:-.02em;overflow-wrap:break-word}
+.po small{font:500 clamp(10px,1.1vw,14px) "Instrument Sans",sans-serif}
+.po i{display:block;width:30%;height:clamp(4px,.6vw,8px);border-radius:4px}
+.bf .po:nth-child(1){background:var(--r4);color:var(--r6)}.bf .po:nth-child(1) i{background:var(--r1)}
+.bf .po:nth-child(2){background:var(--r7);color:#fff}.bf .po:nth-child(2) i{background:var(--r8)}
+.bf .po:nth-child(3){background:var(--r8);color:var(--r3)}.bf .po:nth-child(3) i{background:var(--r5)}
+.af .po{background:var(--navy);color:var(--mist)}.af .po i{background:var(--coral)}
+.af .po:nth-child(2){background:var(--mist);color:var(--navy)}
+@media (max-width:600px){.ba{aspect-ratio:4/5}.ps{grid-template-columns:repeat(2,minmax(0,1fr));align-content:center}.ps .po:nth-child(3){display:none}.mn{padding:10% 8%;gap:6%}}
+</style>
+</head><body>
+<div class="bar"><i></i></div>
+<div class="top"><a href="/lessons/">Lessons</a><span id="num">1 / 9</span></div>
+
+<section class="s"><div class="in">
+<h1 class="r">Five colours, each with a job</h1>
+<p class="sub r" style="--d:.15s">Lesson 5 of the Basata method. Ten minutes. Scroll, or use the arrow keys.</p>
+</div></section>
+
+<section class="s p"><div class="in">
+<div class="big r">5</div>
+<p class="sub r" style="--d:.15s">Two brand colours, two neutrals, one accent. That is the whole palette. Everything else is noise.</p>
+</div></section>
+
+<section class="s"><div class="in">
+<blockquote class="r">In visual perception a color is almost never seen as it really is — as it physically is.</blockquote>
+<p class="src r" style="--d:.3s">Josef Albers, Interaction of Color, 1963</p>
+</div></section>
+
+<section class="s"><div class="in">
+<h2 class="r">Each one has a job</h2>
+<div class="r" style="--d:.1s">
+<div class="jobs" aria-label="How much each colour is used: background most, then text, two brand colours, and the accent least"><i style="flex:60;background:var(--cream)"></i><i style="flex:22;background:var(--soot);box-shadow:inset 1px 0 0 #fff2"></i><i style="flex:9;background:var(--leaf)"></i><i style="flex:5;background:var(--leaf2)"></i><i style="flex:4;background:var(--mango)"></i></div>
+<div class="jl"><span style="--c:var(--cream)">Background</span><span style="--c:var(--soot)">Text</span><span style="--c:var(--leaf)">Brand</span><span style="--c:var(--leaf2)">Brand</span><span style="--c:var(--mango)">Accent</span></div>
+</div>
+<p class="sub r" style="--d:.2s">The accent is the smallest. That is why people see it.</p>
+</div></section>
+
+<section class="s p"><div class="in">
+<h2 class="r">One menu, two systems</h2>
+<div class="ba r" style="--d:.1s">
+<div class="b"><div class="mn bf"><h3>Baraka Juice</h3><ul><li>Mango<span>$2</span></li><li>Papaya<span>$2</span></li><li>Lime and mint<span>$1.5</span></li><li>Avocado<span>$3</span></li></ul><span class="go">Order now</span></div></div>
+<div class="a"><div class="mn af"><h3>Baraka Juice</h3><ul><li>Mango<span>$2</span></li><li>Papaya<span>$2</span></li><li>Lime and mint<span>$1.5</span></li><li>Avocado<span>$3</span></li></ul><span class="go">Order now</span></div></div>
+<input type="range" min="0" max="100" value="50" aria-label="Compare the menu before and after: slide to reveal">
+<div class="h"></div><span class="tag l">Before</span><span class="tag rt">After</span>
+</div>
+<p class="hint">A made-up juice bar. Eight colours shout. Five colours speak, and the button finally stands out.</p>
+</div></section>
+
+<section class="s p"><div class="in">
+<h2 class="r">Same colours, every time</h2>
+<div class="ba r" style="--d:.1s">
+<div class="b"><div class="ps bf"><div class="po"><i></i><b>Open on Friday</b><small>Dhalo Clinic</small></div><div class="po"><i></i><b>Free eye check</b><small>Dhalo Clinic</small></div><div class="po"><i></i><b>New doctor</b><small>Dhalo Clinic</small></div></div></div>
+<div class="a"><div class="ps af"><div class="po"><i></i><b>Open on Friday</b><small>Dhalo Clinic</small></div><div class="po"><i></i><b>Free eye check</b><small>Dhalo Clinic</small></div><div class="po"><i></i><b>New doctor</b><small>Dhalo Clinic</small></div></div></div>
+<input type="range" min="0" max="100" value="50" aria-label="Compare the posts before and after: slide to reveal">
+<div class="h"></div><span class="tag l">Before</span><span class="tag rt">After</span>
+</div>
+<p class="hint">Three posts from a made-up clinic. Before, three strangers. After, one voice.</p>
+</div></section>
+
+<section class="s o"><div class="in">
+<h2 class="r">Colour changes what people believe</h2>
+<p class="sub r" style="--d:.15s">In a set of studies, changing only the hue, the strength or the lightness of a brand's colour changed how sincere, exciting or competent people judged it. Random colours send random messages.</p>
+<p class="src r" style="--d:.25s">Labrecque and Milne, 2012, Journal of the Academy of Marketing Science</p>
+</div></section>
+
+<section class="s"><div class="in">
+<h2 class="r">Your turn</h2>
+<ol class="steps r" style="--d:.1s"><li>Count the colours in your last ten posts, flyers and slides</li><li>Keep five, and write a job next to each one</li><li>Use the accent once per page, for the one thing you want noticed</li></ol>
+<a class="btn r" style="--d:.2s" href="/colours/">Check your colours</a>
+</div></section>
+
+<section class="s p"><div class="in">
+<h2 class="r">The test</h2>
+<p class="sub r" style="--d:.1s">Cover the name on your last post. If the colours alone still say it is you, you are done.</p>
+<p class="sub r" style="--d:.2s">Go deeper with <a href="https://github.com/basatastudio/basata/blob/main/kits/05-too-many-colours.md">the full kit and its sources</a>, or see <a href="/lessons/">all lessons</a>.</p>
+</div></section>
+
+<script src="/lessons/lesson.js"></script>
+</body></html>
