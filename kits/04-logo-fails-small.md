@@ -4,7 +4,7 @@
 
 ## Check it (2 minutes)
 
-**Fastest:** choose your logo in the free [16-pixel logo test](https://basata.studio/simplicity/logo-test/). It shows your mark at 16 pixels, in one colour and from across the street, then asks four questions. Your file never leaves your device.
+**Fastest:** choose your logo in the free [Small logo test](https://kit.basata.studio/logo/). It shows your mark at 16 pixels, in one colour and from across the street, then asks four questions. Your file never leaves your device.
 
 | Step of the method | Time | You leave with | Tool |
 |---|---|---|---|
