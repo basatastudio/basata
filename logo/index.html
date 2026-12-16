@@ -1,0 +1,137 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Small logo test</title>
+<meta name="description" content="Choose your logo and see it the way customers meet it: at 16 pixels, in one colour and from across the street. Four questions tell you if it holds. Your file never leaves your device. Free, from Basata Studio.">
+<meta property="og:title" content="Small logo test"><meta property="og:description" content="Your logo at 16 pixels, in one colour and from across the street. Free, from Basata Studio.">
+<link rel="canonical" href="https://kit.basata.studio/logo/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/kit.css">
+<style>
+:root{--wall:#d9d4c8;--wall2:#c9c2b3;--onwall:#121211}
+.drop{border:1.5px dashed var(--line);border-radius:12px;padding:22px;display:grid;gap:12px;justify-items:start;transition:border-color .2s}
+.drop.over{border-color:var(--sig)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.vw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.v{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px;align-content:start;min-width:0}
+.v h3{margin:0}.v small{color:var(--mute);font-size:15px}
+.st{height:150px;border-radius:10px;display:grid;place-items:center;overflow:hidden;background:var(--bg)}
+.st img,.st canvas{display:block}
+.s16 img{width:16px;height:16px;object-fit:contain}
+.s16 img.k{transform:scale(7);transition:transform 1.1s cubic-bezier(.23,1,.32,1) .2s}
+.s16.on img.k{transform:scale(1)}
+.near canvas{width:128px;height:128px;image-rendering:pixelated;border-radius:6px}
+.one{background:#fff}.one canvas{width:120px;height:120px;object-fit:contain}
+.far{background:linear-gradient(180deg,var(--wall),var(--wall2))}
+.far .sign{background:#f6f5f1;padding:5px 8px;border-radius:3px;display:grid;place-items:center;box-shadow:0 2px 6px #0003}
+.far img{width:26px;height:20px;object-fit:contain;filter:blur(.7px)}
+.qs{display:grid;gap:8px;margin-top:14px}
+.qs .c{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.qs .c span{font-weight:500}
+@media (max-width:560px){.vw{grid-template-columns:minmax(0,1fr)}.qs .c{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.s16 img.k{transform:none;transition:none}}
+</style>
+</head><body><main>
+<header class="hd"><nav><a href="/">The Basata toolkit</a><span>Design</span></nav><h1>Small logo test</h1>
+<p class="dek">Most customers meet your logo small: in a browser tab, on a stamp, on a sign across the street. See yours the way they do.</p></header>
+
+<div class="c">
+<label class="drop" id="drop" for="file">Choose your logo<small>PNG, JPG, SVG or WebP. Your file stays on this device and is never uploaded</small>
+<input type="file" id="file" accept="image/png,image/jpeg,image/svg+xml,image/webp"></label>
+<div class="row"><button type="button" id="pick">Choose a file</button><button type="button" class="ghost" id="ex">Try an example</button></div>
+</div>
+
+<div class="vw" id="views" hidden>
+<div class="v"><h3>16 pixels</h3><div class="st s16" id="v16"></div><small>A browser tab, real size</small></div>
+<div class="v"><h3>16 pixels, up close</h3><div class="st near"><canvas id="cnear" width="16" height="16"></canvas></div><small>Every detail that survives</small></div>
+<div class="v"><h3>One colour</h3><div class="st one"><canvas id="cone" width="240" height="240"></canvas></div><small>A stamp, a receipt, an embroidery</small></div>
+<div class="v"><h3>Across the street</h3><div class="st far"><div class="sign" id="vfar"></div></div><small>A shop sign, from far away</small></div>
+</div>
+
+<h2>Now answer four questions</h2>
+<p class="hint">Look at the four views. Be honest; nobody else sees this</p>
+<div class="qs" id="qs"></div>
+
+<section class="out" aria-live="polite" style="margin-top:20px"><div class="big" id="verdict">Answer the four questions</div><div class="mute" id="vsub"></div><div class="row" id="simple" hidden><button type="button" id="ex2">See a simple version</button></div></section>
+
+<h2>Or hand it to your AI</h2>
+<div class="prompt" id="ai"></div>
+<div class="row" style="margin-top:10px"><button type="button" class="ghost" id="cpai">Copy the prompt</button></div>
+
+<footer><span>Next: <a href="/sheet/">put the small version on your brand sheet</a>, read the <a href="https://github.com/basatastudio/basata/blob/main/kits/04-logo-fails-small.md">logo fails small kit</a>, or <a href="/score/">score again</a></span></footer>
+</main>
+<script src="/assets/kit.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const Q = ['You can tell what it is at 16 pixels', 'It still works in one colour', 'You can read it from across the street', 'A customer could draw it from memory'];
+let A = [null, null, null, null], url = null, isEx = 0;
+const saved = Kit.get().logoTest; if (saved && Array.isArray(saved.a) && saved.a.length === 4) A = saved.a.map(v => v === 1 ? 1 : v === 0 ? 0 : null);
+
+/* Made-up example: a detailed crest, then its simple version */
+const crest = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><radialGradient id="g" cx=".4" cy=".35"><stop offset="0" stop-color="#4f8a7c"/><stop offset="1" stop-color="#1d4f4a"/></radialGradient></defs><circle cx="100" cy="100" r="96" fill="url(#g)" stroke="#0e2a27" stroke-width="3"/><circle cx="100" cy="100" r="84" fill="none" stroke="#e8dcc4" stroke-width="1.2"/><circle cx="100" cy="100" r="60" fill="none" stroke="#e8dcc4" stroke-width=".8" stroke-dasharray="3 3"/><path d="M70 112 L100 84 L130 112 M78 106 V128 H122 V106" fill="none" stroke="#e8dcc4" stroke-width="2"/><rect x="94" y="114" width="12" height="14" fill="#e8dcc4"/><path id="t" d="M36 100 A64 64 0 0 1 164 100" fill="none"/><text font-family="Georgia,serif" font-size="13" fill="#e8dcc4" letter-spacing="2"><textPath href="#t" startOffset="50%" text-anchor="middle">NUURA HOMES</textPath></text><text x="100" y="152" font-family="Georgia,serif" font-size="9" fill="#e8dcc4" text-anchor="middle" letter-spacing="1">BUILDING SINCE 2019</text></svg>';
+const mark = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#1d4f4a"/><path d="M62 146 V58 H80 L120 118 V58 H138 V146 H120 L80 86 V146 Z" fill="#f6f5f1"/></svg>';
+const svgUrl = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
+
+function fit(img, ctx, w, h, pad) {
+  const iw = img.naturalWidth || 200, ih = img.naturalHeight || 200, s = Math.min((w - pad * 2) / iw, (h - pad * 2) / ih);
+  ctx.clearRect(0, 0, w, h); ctx.drawImage(img, (w - iw * s) / 2, (h - ih * s) / 2, iw * s, ih * s);
+}
+function show(src) {
+  const img = new Image();
+  img.onload = () => {
+    $('views').hidden = false;
+    const v16 = $('v16'); v16.classList.remove('on'); v16.innerHTML = ''; const i16 = img.cloneNode(); i16.alt = 'Your logo at 16 pixels'; i16.className = 'k'; v16.appendChild(i16);
+    requestAnimationFrame(() => requestAnimationFrame(() => v16.classList.add('on')));
+    const n = $('cnear').getContext('2d'); n.imageSmoothingEnabled = true; fit(img, n, 16, 16, 0);
+    const c = $('cone'), o = c.getContext('2d'); fit(img, o, 240, 240, 8);
+    try {
+      const d = o.getImageData(0, 0, 240, 240), p = d.data; let sum = 0, cnt = 0;
+      for (let k = 0; k < p.length; k += 4) if (p[k + 3] > 127) { sum += .2126 * p[k] + .7152 * p[k + 1] + .0722 * p[k + 2]; cnt++; }
+      const avg = cnt ? sum / cnt : 128, solidBg = cnt > p.length / 4 * .92;
+      const cut = solidBg ? avg - 12 : avg + 30;
+      for (let k = 0; k < p.length; k += 4) {
+        const ink = p[k + 3] > 127 && (.2126 * p[k] + .7152 * p[k + 1] + .0722 * p[k + 2]) < cut;
+        p[k] = p[k + 1] = p[k + 2] = 18; p[k + 3] = ink ? 255 : 0;
+      }
+      o.putImageData(d, 0, 0);
+    } catch (e) { /* a file the browser will not read back: show it as it is */ }
+    const far = $('vfar'); far.innerHTML = ''; const ifar = img.cloneNode(); ifar.alt = 'Your logo from across the street'; far.appendChild(ifar);
+    $('simple').hidden = isEx !== 1;
+  };
+  img.src = src;
+}
+function load(file) {
+  if (!file || !/^image\/(png|jpeg|svg\+xml|webp)$/.test(file.type)) return;
+  if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(file); isEx = 0; show(url);
+}
+$('pick').onclick = () => $('file').click();
+$('file').onchange = e => load(e.target.files[0]);
+const dz = $('drop');
+['dragenter', 'dragover'].forEach(t => dz.addEventListener(t, e => { e.preventDefault(); dz.classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => dz.addEventListener(t, e => { e.preventDefault(); dz.classList.remove('over'); }));
+dz.addEventListener('drop', e => load(e.dataTransfer.files[0]));
+$('ex').onclick = () => { isEx = 1; A = [0, 1, 0, 0]; drawQs(); draw(); show(svgUrl(crest)); $('views').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); };
+$('ex2').onclick = () => { isEx = 2; A = [1, 1, 1, 1]; drawQs(); draw(); show(svgUrl(mark)); $('views').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); };
+
+function drawQs() {
+  $('qs').innerHTML = '';
+  Q.forEach((q, i) => {
+    const r = document.createElement('div'); r.className = 'c';
+    r.innerHTML = '<span>' + q + '</span><div class="row" role="group" aria-label="' + q + '"><button type="button" class="ghost" aria-pressed="' + (A[i] === 1) + '">Yes</button><button type="button" class="ghost" aria-pressed="' + (A[i] === 0) + '">No</button></div>';
+    const [y, n] = r.querySelectorAll('button');
+    y.onclick = () => { A[i] = 1; y.setAttribute('aria-pressed', true); n.setAttribute('aria-pressed', false); draw(); };
+    n.onclick = () => { A[i] = 0; n.setAttribute('aria-pressed', true); y.setAttribute('aria-pressed', false); draw(); };
+    $('qs').appendChild(r);
+  });
+}
+function draw() {
+  const done = A.filter(v => v !== null).length, yes = A.filter(v => v === 1).length;
+  if (done < 4) { $('verdict').textContent = done ? done + ' of 4 answered' : 'Answer the four questions'; $('vsub').textContent = ''; }
+  else if (yes === 4) { $('verdict').textContent = '4 of 4. It holds at every size'; $('vsub').textContent = 'Keep it. Use it the same way everywhere'; }
+  else if (yes >= 2) { $('verdict').textContent = yes + ' of 4. It blurs when small'; $('vsub').textContent = 'Keep the full logo for big spaces. Make a small version for everything else: the symbol alone, or one letter'; }
+  else { $('verdict').textContent = yes + ' of 4. It disappears when small'; $('vsub').textContent = 'Remove one detail at a time: shadows, thin lines and small words first. Then test again'; }
+  if (!isEx) Kit.set({ logoTest: { a: A } });
+  const fails = Q.filter((q, i) => A[i] === 0).map(q => '- ' + q.replace('You can', 'I cannot').replace('It still works', 'It does not work').replace('A customer could', 'A customer could not'));
+  $('ai').textContent = 'I am attaching my logo. I tested it small' + (fails.length ? ' and it failed these checks:\n' + fails.join('\n') : '.') + '\nSuggest a small version that keeps what people already know about it. Remove before you add: no new symbols, no new colours. It must read at 16 pixels and in one colour. Describe three options in plain words and say which one you would pick and why, in one sentence.';
+}
+$('cpai').onclick = () => Kit.copy($('ai').textContent, $('cpai'));
+drawQs(); draw();
+</script></body></html>
