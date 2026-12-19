@@ -59,7 +59,7 @@
 <script>
 const $ = id => document.getElementById(id);
 const LIST = ['Archivo', 'Instrument Sans', 'Inter', 'DM Sans', 'DM Serif Display', 'Manrope', 'Work Sans', 'IBM Plex Sans', 'Fraunces', 'Playfair Display', 'Lora', 'Source Serif 4', 'Source Sans 3', 'Space Grotesk', 'Roboto', 'Poppins', 'Montserrat', 'Open Sans', 'Almarai', 'Cairo', 'Tajawal', 'Noto Kufi Arabic', 'Cormorant Garamond', 'EB Garamond', 'Lobster', 'Comic Neue'];
-const PAIRS = [['Fraunces', 'Inter'], ['DM Serif Display', 'DM Sans'], ['Playfair Display', 'Source Sans 3'], ['Space Grotesk', 'Lora'], ['Archivo', 'Instrument Sans']];
+const PAIRS = [['Fraunces', 'Inter'], ['DM Serif Display', 'Work Sans'], ['Playfair Display', 'Source Sans 3'], ['Space Grotesk', 'Lora'], ['Archivo', 'Instrument Sans']];
 $('fonts').innerHTML = LIST.map(f => '<option>' + f + '</option>').join('');
 let at = -1, run = 0, isEx = false, M = null;
 const ready = {};
