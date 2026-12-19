@@ -2,6 +2,8 @@
 
 **You notice:** Customers trust you less than your work deserves, or haggle hard.
 
+**Fastest:** put your two fonts in the free [Font pair tester](https://kit.basata.studio/fonts/), then your homepage text in the [Word cutter](https://kit.basata.studio/words/).
+
 | Step of the method | Time | You leave with | Tool |
 |---|---|---|---|
 | Design, then Remove | 15 minutes to check, a day or two to fix | Fewer, cleaner pieces that customers trust at first sight | [Word cutter](https://kit.basata.studio/words/) and [Colour check](https://kit.basata.studio/colours/) |
