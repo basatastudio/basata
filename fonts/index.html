@@ -1,0 +1,161 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Font pair tester</title>
+<meta name="description" content="Choose two Google fonts and see them on a sign, a post and an invoice. Three checks tell you if they work together. Free, from Basata Studio.">
+<meta property="og:title" content="Font pair tester"><meta property="og:description" content="Your two fonts on a sign, a post and an invoice. Free, from Basata Studio.">
+<link rel="canonical" href="https://kit.basata.studio/fonts/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/kit.css">
+<style>
+:root{--wall:#d9d4c8;--wall2:#c9c2b3;--deep:#1d4f4a;--pale:#f6f5f1;--sheet:#fff;--print:#1a1a1a;--soft:#6b665f;--rule:#e6e2da}
+.two{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.vw{--hf:"Archivo";--bf:"Instrument Sans";display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px;transition:opacity .25s}
+.vw.off{opacity:.15}
+.v{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:10px;align-content:start;min-width:0}
+.v.w{grid-column:1/-1}
+.v small{color:var(--mute);font-size:15px;padding:0 4px 2px}
+.v b{font-family:var(--hf),"Archivo",sans-serif;font-weight:700;display:block;overflow-wrap:break-word;min-width:0}
+.v i{font-family:var(--bf),"Instrument Sans",sans-serif;font-style:normal;display:block;font-variant-numeric:tabular-nums;overflow-wrap:break-word;min-width:0}
+.wall{border-radius:10px;background:linear-gradient(180deg,var(--wall),var(--wall2));padding:clamp(22px,5vw,44px)}
+.sign{background:var(--deep);color:var(--pale);border-radius:6px;padding:clamp(20px,4vw,36px);box-shadow:0 14px 26px -12px #0007;text-align:center}
+.sign b{font-size:clamp(34px,8.4vw,72px);line-height:1.05}.sign i{font-size:clamp(16px,2.5vw,21px);margin-top:10px}
+.post{aspect-ratio:1;border-radius:10px;background:var(--pale);color:var(--deep);padding:9%;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.post b{font-size:clamp(26px,4.4vw,36px);line-height:1.08;text-wrap:balance}.post i{font-size:16px}
+.inv{aspect-ratio:1;border-radius:10px;background:var(--sheet);color:var(--print);border:1px solid var(--rule);padding:8%;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.inv b{font-size:22px;line-height:1.15}.inv i{font-size:15px;line-height:1.4}
+.inv .l{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--rule);padding:6px 0}
+.inv .q{color:var(--soft)}
+@media (max-width:560px){.two,.vw{grid-template-columns:minmax(0,1fr)}.post b{font-size:34px}}
+</style>
+</head><body><main>
+<header class="hd"><nav><a href="/">The Basata toolkit</a><span>Design</span></nav><h1>Font pair tester</h1>
+<p class="dek">One font speaks. One explains. See your two on a sign, a post and an invoice.</p></header>
+
+<div class="c">
+<div class="two">
+<label>Headline font<input type="text" id="hf" list="fonts" placeholder="Fraunces" autocomplete="off" spellcheck="false"><small id="he" aria-live="polite">Any Google font name</small></label>
+<label>Body font<input type="text" id="bf" list="fonts" placeholder="Inter" autocomplete="off" spellcheck="false"><small id="be" aria-live="polite">For everything small</small></label>
+</div>
+<label>Business name<input type="text" id="nm" placeholder="Nuura Homes" autocomplete="off" maxlength="40"></label>
+<datalist id="fonts"></datalist>
+<div class="row"><button type="button" id="ex">Try an example</button><button type="button" class="ghost" id="nx">Show me a pair that works</button></div>
+</div>
+
+<div class="vw" id="vw">
+<div class="v w"><div class="wall"><div class="sign"><b class="n"></b><i class="ln"></i></div></div><small>A sign, from across the street</small></div>
+<div class="v"><div class="post"><b class="ln"></b><i class="n"></i></div><small>A post, on a phone</small></div>
+<div class="v"><div class="inv"><div><b class="n"></b><i class="q">Invoice 1017</i></div><div><i class="l"><span>Design and drawings</span><span>$1,110.00</span></i><i class="l"><span>Site visits</span><span>$480.00</span></i><i class="l"><span>Permit</span><span>$75.00</span></i></div><b class="l"><span>Total</span><span>$1,665.00</span></b></div><small>An invoice, where trust is tested</small></div>
+</div>
+
+<section class="out" aria-live="polite" style="margin-top:20px"><div class="big" id="verdict">Choose two fonts</div><div class="mute" id="vsub"></div><div class="row" id="keep" hidden><button type="button" id="use">Put them on my brand sheet</button></div></section>
+<div class="c" id="ck" style="margin-top:14px" hidden><h3>Checks</h3><div id="flags" class="stack"></div></div>
+
+<h2>Or hand it to your AI</h2>
+<div class="prompt" id="ai"></div>
+<div class="row" style="margin-top:10px"><button type="button" class="ghost" id="cpai">Copy the prompt</button></div>
+
+<footer><span>Next: <a href="/sheet/">write your two fonts on your brand sheet</a>, read the <a href="https://github.com/basatastudio/basata/blob/main/kits/07-looks-cheap.md">it looks cheap kit</a>, or <a href="/score/">score again</a></span></footer>
+</main>
+<script src="/assets/kit.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const LIST = ['Archivo', 'Instrument Sans', 'Inter', 'DM Sans', 'DM Serif Display', 'Manrope', 'Work Sans', 'IBM Plex Sans', 'Fraunces', 'Playfair Display', 'Lora', 'Source Serif 4', 'Source Sans 3', 'Space Grotesk', 'Roboto', 'Poppins', 'Montserrat', 'Open Sans', 'Almarai', 'Cairo', 'Tajawal', 'Noto Kufi Arabic', 'Cormorant Garamond', 'EB Garamond', 'Lobster', 'Comic Neue'];
+const PAIRS = [['Fraunces', 'Inter'], ['DM Serif Display', 'DM Sans'], ['Playfair Display', 'Source Sans 3'], ['Space Grotesk', 'Lora'], ['Archivo', 'Instrument Sans']];
+$('fonts').innerHTML = LIST.map(f => '<option>' + f + '</option>').join('');
+let at = -1, run = 0, isEx = false, M = null;
+const ready = {};
+
+/* Google font names need their capitals: match the list first, then capitalise plain lower case */
+function fam(s) {
+  s = s.trim().replace(/[^\p{L}\p{N} ]/gu, '').replace(/\s+/g, ' ').slice(0, 40);
+  const hit = LIST.find(f => f.toLowerCase() === s.toLowerCase());
+  return hit || (s === s.toLowerCase() ? s.replace(/(^| )\p{L}/gu, c => c.toUpperCase()) : s);
+}
+function sheet(url) {
+  return new Promise(ok => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = url; l.onload = () => ok(true); l.onerror = () => { l.remove(); ok(false); }; document.head.appendChild(l); });
+}
+/* Some fonts have one weight only, so ask for both weights, then for whatever there is */
+function load(f) {
+  if (ready[f]) return ready[f];
+  const u = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(f).replace(/%20/g, '+');
+  return ready[f] = (async () => {
+    const ok = await sheet(u + ':wght@400;700&display=swap') || await sheet(u + '&display=swap');
+    if (!ok) { delete ready[f]; return false; }
+    try { const r = await Promise.all([document.fonts.load('400 40px "' + f + '"', 'Rag1'), document.fonts.load('700 40px "' + f + '"', 'Rag1')]); return r.some(x => x.length > 0); } catch (e) { return false; }
+  })();
+}
+
+/* Draw a word at one height, so two fonts can be compared shape against shape */
+function shape(f, word) {
+  const c = document.createElement('canvas'), W = 320, H = 100; c.width = W; c.height = H;
+  const x = c.getContext('2d', { willReadFrequently: true }); x.font = '700 100px "' + f + '"';
+  const m = x.measureText(word), h = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, s = H / h;
+  x.setTransform(s, 0, 0, s, 0, 0); x.fillText(word, m.actualBoundingBoxLeft, m.actualBoundingBoxAscent);
+  const d = x.getImageData(0, 0, W, H).data, o = new Uint8Array(W * H);
+  for (let i = 0; i < o.length; i++) o[i] = d[i * 4 + 3] > 127 ? 1 : 0;
+  return o;
+}
+function alike(a, b) {
+  let s = 0;
+  for (const g of ['R', 'a', 'g', 'e', 't']) { const p = shape(a, g), q = shape(b, g); let and = 0, or = 0; for (let i = 0; i < p.length; i++) { and += p[i] & q[i]; or += p[i] | q[i]; } s += or ? and / or : 1; }
+  return s / 5;
+}
+function measure(h, b) {
+  const x = document.createElement('canvas').getContext('2d'); x.font = '400 200px "' + b + '"';
+  const t = document.createElement('span'); t.style.cssText = 'position:fixed;left:0;top:0;visibility:hidden;white-space:pre;font:400 100px "' + b + '"'; document.body.appendChild(t);
+  const even = v => { t.style.fontVariantNumeric = v; const w = [...'0123456789'].map(d => { t.textContent = d.repeat(5); return t.getBoundingClientRect().width; }); return Math.max(...w) - Math.min(...w) < 2; };
+  const plain = even('normal'), tab = plain || even('tabular-nums'); t.remove();
+  return { same: h === b, alike: h === b ? 1 : alike(h, b), small: x.measureText('x').actualBoundingBoxAscent / 200, even: plain, tab };
+}
+
+async function test() {
+  const h = fam($('hf').value), b = fam($('bf').value), me = ++run;
+  save();
+  if (!h || !b) { M = null; result(h, b); return; }
+  $('vw').classList.add('off');
+  const [a, c] = await Promise.all([load(h), load(b)]);
+  if (me !== run) return;
+  $('he').textContent = a ? 'Any Google font name' : 'Not found on Google Fonts. Check the spelling';
+  $('be').textContent = c ? 'For everything small' : 'Not found on Google Fonts. Check the spelling';
+  if (a) $('vw').style.setProperty('--hf', '"' + h + '"');
+  if (c) $('vw').style.setProperty('--bf', '"' + b + '"');
+  $('vw').classList.remove('off');
+  M = a && c ? measure(h, b) : null;
+  result(h, b);
+}
+function result(h, b) {
+  $('ck').hidden = $('keep').hidden = !M;
+  if (!M) { $('verdict').textContent = h && b ? 'One of these is not on Google Fonts' : 'Choose two fonts'; $('vsub').textContent = ''; prompt(h, b, []); return; }
+  const f = [], bad = [];
+  const add = (ok, t) => { f.push('<div class="flag"><span class="' + (ok ? 'ok' : 'warn') + '">' + (ok ? '✓' : '!') + '</span><span>' + Kit.esc(t) + '</span></div>'); if (!ok) bad.push(t); };
+  if (M.same) add(true, 'One font for both. Use bold for headlines and regular for the rest');
+  else if (M.alike > LIM) add(false, 'The two look almost the same. Use one of them for both, or change one');
+  else add(true, 'People can tell which one is the headline');
+  add(M.small >= .44, M.small >= .44 ? b + ' stays readable when it is small' : b + ' has small letters. Set it one or two sizes bigger, or change it');
+  add(M.tab, M.even ? 'Numbers line up in a column' : M.tab ? 'Numbers line up in a column. Ask your designer to turn on tabular figures' : 'Numbers have different widths, so prices do not line up. Use another font for invoices and price lists');
+  $('flags').innerHTML = f.join('');
+  $('verdict').textContent = !bad.length ? (M.same ? 'One font. Even simpler' : 'This pair works') : bad.length === 1 ? 'Almost. Fix one thing' : 'Fix ' + bad.length + ' things first';
+  $('vsub').textContent = bad.length ? 'Now look at the invoice. Would you pay it?' : 'Two fonts is the limit. Use them everywhere, and add no others';
+  prompt(h, b, bad);
+}
+function prompt(h, b, bad) {
+  $('ai').textContent = 'My brand uses two fonts: ' + (h || '[headline font]') + ' for headlines and ' + (b || '[body font]') + ' for everything else.' + (bad.length ? ' I tested them and found:\n' + bad.map(x => '- ' + x).join('\n') + '\n' : '\n') + 'Tell me if they suit a business that sells [what you sell] to [your customer]. If one should change, name one free Google font to replace it, and say why in one sentence. Never suggest a third font. Then give me the sizes and weights for a sign, a post and an invoice.';
+}
+function names() {
+  const n = $('nm').value.trim() || 'Nuura Homes', mine = !isEx && $('nm').value.trim() && Kit.get().line;
+  const line = mine && mine.length < 90 ? mine : 'Homes for young families';
+  document.querySelectorAll('.vw .n').forEach(e => e.textContent = n);
+  document.querySelectorAll('.vw .ln').forEach(e => e.textContent = $('nm').value.trim() && !isEx && !mine ? 'Open every day until 6 pm' : line);
+}
+function save() { if (!isEx) Kit.set({ fonts: { h: $('hf').value, b: $('bf').value, n: $('nm').value } }); }
+function put(h, b) { $('hf').value = h; $('bf').value = b; test(); }
+const LIM = .75; /* above this, two fonts read as one */
+let t; ['hf', 'bf'].forEach(k => $(k).addEventListener('input', () => { isEx = false; clearTimeout(t); t = setTimeout(test, 450); }));
+$('nm').addEventListener('input', () => { isEx = false; names(); save(); });
+$('ex').onclick = () => { isEx = true; names(); put('Lobster', 'Cormorant Garamond'); };
+$('nx').onclick = () => { isEx = true; at = (at + 1) % PAIRS.length; names(); put(...PAIRS[at]); };
+$('use').onclick = () => { Kit.set({ sheet: Object.assign({}, Kit.get().sheet, { hf: fam($('hf').value), bf: fam($('bf').value) }) }); location.href = '/sheet/'; };
+$('cpai').onclick = () => Kit.copy($('ai').textContent, $('cpai'));
+const st = Kit.get(), s0 = st.fonts || {}, s1 = st.sheet || {};
+$('hf').value = String(s0.h || s1.hf || ''); $('bf').value = String(s0.b || s1.bf || ''); $('nm').value = String(s0.n || s1.nm || '');
+names(); test();
+</script></body></html>
